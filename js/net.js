@@ -345,13 +345,23 @@ function netPropose(level) {
   if (netIsHost()) netHostPropose(Net.myId, level);
   else netSend({ t: 'propose', level });
 }
-function netVote(yes) { if (netIsHost()) netHostVote(Net.myId, yes); else netSend({ t: 'vote', yes }); hideModal(); }
-function netCancelProp() { if (netIsHost()) { if (Net.prop && Net.prop.by === Net.myId) netHostPropEnd(false, 'cancel'); } else netSend({ t: 'cancel' }); hideModal(); }
+function netVote(yes) { UI.vote = null; if (netIsHost()) netHostVote(Net.myId, yes); else netSend({ t: 'vote', yes }); hideModal(); }
+function netCancelProp() { UI.vote = null; if (netIsHost()) { if (Net.prop && Net.prop.by === Net.myId) netHostPropEnd(false, 'cancel'); } else netSend({ t: 'cancel' }); hideModal(); }
+// Okno návrhu zavřené křížkem / Esc / jiným oknem: hlasující = odmítnutí, navrhovatel = zrušení návrhu
+// (dřív návrh visel až do vypršení 30 s a nový návrh hlásil „Už běží jiný návrh“)
+function netVoteAbandon() {
+  const p = UI.vote;
+  if (!p) return;
+  UI.vote = null; clearInterval(UI.voteTimer);
+  if (p.by === Net.myId) { if (netIsHost()) { if (Net.prop && Net.prop.by === Net.myId) netHostPropEnd(false, 'cancel'); } else netSend({ t: 'cancel' }); }
+  else if ((p.voters || []).includes(Net.myId)) { if (netIsHost()) netHostVote(Net.myId, false); else netSend({ t: 'vote', yes: false }); }
+}
 
 function netHostPropose(by, level) {
   const name = by === Net.myId ? G.char.name : (Net.mem[by] || {}).name;
   const reply = (msg) => by === Net.myId ? netGuestMsg(msg) : netSendTo(by, msg);
   if (G.scene !== 'town') return reply({ t: 'propEnd', ok: false, why: 'busy' });
+  if (Net.prop && Net.prop.by === by) netHostPropEnd(false, 'cancel');   // týž hráč navrhuje znovu → starý návrh se nahradí
   if (Net.prop) return reply({ t: 'propEnd', ok: false, why: 'other' });
   level = Math.max(1, Math.floor(+level || 1));
   const voters = [Net.myId].concat(Object.keys(Net.mem)).filter(id => id !== by);
@@ -432,8 +442,8 @@ function netGuestMsg(d) {
       Object.keys(d.votes).forEach(id => { const el = $('vote-' + id); if (el && d.votes[id]) { el.textContent = 'souhlasí'; el.className = 'ok'; } });
       return;
     case 'propEnd': {
-      if (UI.modalKind === 'vote') hideModal();
       UI.vote = null;
+      if (UI.modalKind === 'vote') hideModal();
       if (d.ok) return;
       const msg = d.why === 'no' ? `${d.who} odmítl Podzemí ${d.level}` : d.why === 'timeout' ? `Návrh vypršel – neodpověděl: ${d.who}` : d.why === 'cancel' ? 'Návrh byl zrušen'
         : d.why === 'left' ? `${d.who} odešel z místnosti` : d.why === 'busy' ? 'Družina je právě v podzemí' : 'Už běží jiný návrh';
@@ -555,7 +565,11 @@ function netSer(v, d = 3) {
 const R1 = v => Math.round(v * 10) / 10;
 
 function netMonSnap(m, mb) {
-  if (m.boss || m.obj) { const o = netSer(m, 3); o.nid = m.nid; o.full = 1; return o; }
+  if (m.boss || m.obj) {   // boss a jeho objekty celé (vlastnosti po jedné – netSer by z nepřítele udělal jen odkaz)
+    const o = { nid: m.nid, full: 1 };
+    for (const k in m) { if (NET_SKIP.has(k)) continue; const s = netSer(m[k], 2); if (s !== undefined) o[k] = s; }
+    return o;
+  }
   const o = { n: m.nid, x: R1(m.x), y: R1(m.y), hp: Math.round(m.hp), f: m.face, w: m.walk > 0 && m.stunT <= 0 ? 1 : 0 };
   if (m.stunT > 0) o.st = m.stunKind === 'freeze' ? 2 : 1;
   if (m.slowT > 0) o.sl = 1;

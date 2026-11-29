@@ -52,6 +52,7 @@ Město (obchodník, kovář, truhla, obelisk) → rift zvolené úrovně → pln
 - `PROJEKT.md` a `docs/` – dokumentace pro další vývoj
 
 ## Verze
+- **1.19.2** – hra více hráčů: host teď vidí bosse a jeho správný život (boss k hostům docházel jen jako odkaz – neviditelný, život 1); zavření okna návrhu podzemí křížkem / Esc = odmítnutí (navrhovatel = zrušení), opakovaný návrh nahradí starý – už se nezasekne „Už běží jiný návrh“.
 - **1.19.1** – talenty na mobilu na šířku: popis vybraného talentu se už nesmáčkne a nepřekrývá tlačítka (pravý panel se místo toho posouvá).
 - **1.19.0** – zbroj má 4 materiály jako ve WoW: látková, kožená, kroužková a plátová. Mág a černokněžník nosí jen látku, lovec kůži, druid kroužky, válečník plát (každý i lehčí). Nové kusy: kožená čapka, kroužková kukla, kožené/kroužkové rukavice, kalhoty a boty. Lovecké a druidí sety jsou kožené. Nevhodné nasazené kusy se ve starých uloženích přesunou do batohu.
 - **1.18.2** – talenty a dovednosti v jednotkách procent místo desítek (rozpočet v `docs/herni-design.md`): léčení z poškození výrazně slabší (Krvežíznivost 8 % + 5 % místo 30 % + 25 %, Vysátí 15 %, vysávání max. 15 %), klíčové pasivky zhruba poloviční, pasivky 1–3 % za úroveň, slabší buffy (Bojový pokřik, Proměna, Krvavá zuřivost…); nepřátel přibývá jen do podzemí 100 a od podzemí 150 dávají o něco menší poškození, aby se dalo přežít i bez velkého léčení.

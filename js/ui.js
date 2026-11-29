@@ -19,6 +19,7 @@ function toggleFullscreen(silent) {
 }
 
 function showModal(html, wide, kind) {
+  if (UI.modalKind === 'vote' && kind !== 'vote' && UI.vote) netVoteAbandon();
   UI.modalKind = kind || 'menu';
   $('modal-box').dataset.kind = UI.modalKind;
   $('tip').hidden = true; $('itip').hidden = true;
@@ -27,7 +28,7 @@ function showModal(html, wide, kind) {
   $('modal').hidden = false;
   drawIcons();
 }
-function hideModal() { if (UI.modalKind === 'xfer') xferStop(); $('modal').hidden = true; UI.modalKind = null; UI.npcWin = null; $('itip').hidden = true; if (G.char && G.scene !== 'menu') buildHud(); }
+function hideModal() { if (UI.modalKind === 'xfer') xferStop(); if (UI.modalKind === 'vote' && UI.vote) netVoteAbandon(); $('modal').hidden = true; UI.modalKind = null; UI.npcWin = null; $('itip').hidden = true; if (G.char && G.scene !== 'menu') buildHud(); }
 function modalOpen() { return !$('modal').hidden; }
 function closeMenu() { if (UI.modalKind === 'talents' && talentsDirty()) { closeTalentsAsk(); return; } if (UI.modalKind === 'talents') UI.tDraft = null; hideModal(); UI.sel = null; UI.pickSkill = null; }
 
