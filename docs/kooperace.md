@@ -24,7 +24,7 @@ Hráč si postavu vyexpí sám a stejnou postavu pak použije ve společné hře
 - **Kořist každý svoje.** Koule zdraví jsou společné.
 - **Po bossovi** portál do města (nikdo se nepřesouvá do další úrovně). Další úroveň se odemkne **všem** v podzemí.
 - **Společné město.** Obchod, kovář a truhla zůstávají každému zvlášť (jsou to jen okna u každého hráče).
-- **Výběr úrovně:** kdokoli navrhne, ostatní potvrdí. Vybírá se z úrovní, které má odemčené navrhovatel. Odmítnutí kýmkoli návrh zruší (navrhovatel vidí kdo), bez odpovědi do 30 s = odmítnuto, naráz jen jeden návrh.
+- **Výběr úrovně:** kdokoli navrhne, ostatní potvrdí. Vybírá se z úrovní, které má odemčené navrhovatel. Odmítnutí kýmkoli návrh zruší (navrhovatel vidí kdo), bez odpovědi do 30 s = odmítnuto, naráz jen jeden návrh. Zavření okna křížkem / Esc / jiným oknem = odmítnutí (u navrhovatele zrušení návrhu); nový návrh téhož hráče nahradí jeho starý.
 
 ## Pravidla družiny
 - **Obtížnost:** každý další hráč +10 % nepřátel (větší skupiny), jejich života (i bosse a jeho objektů) a poškození. 2 = ×1,1, 3 = ×1,2, 4 = ×1,3. Určí se při vstupu do podzemí; kdo se připojí později, už ji nemění.
@@ -57,13 +57,15 @@ Hráč si postavu vyexpí sám a stejnou postavu pak použije ve společné hře
 - **Město:** každý si počítá své město. Ostatní hráči jsou „duchové“ (`h.ghost`) – jen se vykreslují a plynule posouvají podle zpráv `pos` (12×/s, hostitel přeposílá).
 - **Hlasování:** `netPropose(level)` → hostitel (`netHostPropose`) → zprávy `prop`, `propState`, `propEnd` → `netHostStartRift(level)`.
 - **Podzemí:** hostitel spustí `startRift` s `G.party` z členů, každý host dostane mapu (`netPackWorld`, dlaždice v base64). Hrdinu hosta u hostitele řídí `netControlFor` (poloha ze zpráv `in`, kouzla `cast`, lektvar `pot`).
-- **Snímek** (`netBuildSnap`, 15×/s pro každého hosta zvlášť, jen věci do ~440 px): hrdinové, nepřátelé (stálé údaje jen poprvé, `mb.sent`), boss a jeho objekty celé (`netSer`), střely, nebezpečí, plochy, pasti, mazlíčci, kořist hosta, otisky, svatyně, portál, postup, tma, stav vlastního hrdiny (`me`) a efekty (`fx`: burst, vfx, text, třesení, zvuky).
+- **Snímek** (`netBuildSnap`, 15×/s pro každého hosta zvlášť, jen věci do ~440 px): hrdinové, nepřátelé (stálé údaje jen poprvé, `mb.sent`), boss a jeho objekty celé (vlastnosti po jedné přes `netSer` – celý objekt nepřítele by `netSer` převedl jen na odkaz; do 1.19.1 tak host bosse neviděl a ukazoval život 1), střely, nebezpečí, plochy, pasti, mazlíčci, kořist hosta, otisky, svatyně, portál, postup, tma, stav vlastního hrdiny (`me`) a efekty (`fx`: burst, vfx, text, třesení, zvuky).
 - **Host:** `Net.clientRift = true`, herní smyčka = `guestUpdate` (vlastní ovládání + plynulé posouvání ostatního). `castSkill` → `netCast`, `usePotion` → `netPotion`, `goTown` → `netGuestLeaveRift`. Když mu chybí stálé údaje nepřítele, požádá o ně (`need`). Nepřátelé, kteří zmizeli ze snímku, se označí jako mrtví (aby na ně host neútočil dál).
 - **Dlouhé zprávy** (snímek stavu, mapa, postava) se posílají po kouscích (`netRaw` / `netUnchunk`, typ `ck`), protože PeerJS odmítne zprávu nad ~16 kB a spojení spadne.
 - **Odměny** (`netReward` u hostitele → `netApplyReward` u hosta): `xp`, `gold`, `item` (dostane nové `uid`; plný batoh → truhla), `maxRift`, `dur` (odolnost předmětu), `log` (záznam kořisti). Host posílá změny své postavy (`char`: úroveň, výbava, talenty, lišta) a hostitel podle nich přepočítá staty.
 
 ## Testy
 - `python3 tests/net.py '{"secs":110}'` – **skutečné WebRTC**, 3 okna (hostitel + 2 hosté): založení, připojení, město, odmítnutí, vypršení, přijetí návrhu, společné podzemí s boty (XP, zlato, předměty, smrt), odchod a návrat do podzemí, konec podzemí, uložení hostů, odpojení hosta, zavření místnosti. Potřebuje `npm install peer`.
+- `python3 tests/netboss.py` – všech 8 bossů u hosta (vzhled, život, poloha).
+- `python3 tests/netvote.py` – zavření okna návrhu křížkem / Esc, opakovaný návrh, život bosse u hosta.
 - `python3 tests/netdrop.py` – výpadek uprostřed podzemí: náhlé přerušení spojení a 25 s ticha → host se sám vrátí do podzemí.
 - `python3 tests/coop.py` – více hrdinů bez sítě (spoluhráče řídí bot): zesílení, kořist zvlášť, útoky na spoluhráče, mazlíčci, **oživení u těla**.
 - `python3 tests/riftsel.py` – výběr podzemí u obelisku.
