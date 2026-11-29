@@ -385,7 +385,7 @@ textarea { width: 100%; margin-top: 10px; background: var(--bg); color: var(--te
   .tal-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(250px, 38%); gap: 10px; flex: 1; min-height: 0; }
   .tal-main { overflow-y: auto; min-height: 0; order: 0; padding-right: 2px; }
   .tal-side { display: flex; flex-direction: column; gap: 6px; overflow-y: auto; min-height: 0; order: 1; }
-  .tal-side > * { order: 0 !important; margin: 0 !important; }
+  .tal-side > * { order: 0 !important; margin: 0 !important; flex-shrink: 0; }   /* nic se nesmáčkne – při nedostatku místa se panel posouvá */
   .tal-side .talent-top { flex-direction: column; align-items: flex-start; gap: 0; font-size: 13px; }
   .tal-side .skills-box { padding: 6px; gap: 6px; display: flex; flex-direction: column; }
   .tal-side .skills-box .muted.small { font-size: 11px; }
