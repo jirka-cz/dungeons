@@ -61,7 +61,7 @@ function heroEffects(h, st) {
   if (G.scene === 'rift' && !h.dead) {
     const fight = inCombat(h);
     out.push({ key: 'combat', name: fight ? 'V boji' : 'Odpočinek', icon: gi(fight ? 'crossed-swords' : 'heart-plus', fight ? '#e07050' : '#7ad07a'), color: fight ? '#e07050' : '#7ad07a', time: '',
-      desc: fight ? `Útočí na tebe nepřátelé: obnova života a zdroje jen ${Math.round(REGEN_COMBAT * 100)} %. Po ${COMBAT_T} s bez útoku se zrychlí.`
+      desc: fight ? `Útočí na tebe nepřátelé: obnova života jen ${Math.round(REGEN_COMBAT * 100)} %, zdroje ${Math.round(REGEN_COMBAT_RES * 100)} %. Po ${COMBAT_T} s bez útoku se zrychlí.`
                   : `Mimo boj: obnova života a zdroje ${Math.round(REGEN_REST * 100)} %.`, bad: fight });
   }
   if (st.barrier) {

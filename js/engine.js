@@ -281,7 +281,8 @@ function updateHero(h, dt) {
     // obnova: v boji jen 25 %, mimo boj 150 % (zuřivost válečníka – záporná obnova – se nemění)
     const rk = G.scene !== 'rift' ? 1 : inCombat(h) ? REGEN_COMBAT : REGEN_REST;
     h.hp = Math.min(st.maxHp, h.hp + st.maxHp * (st.regen * rk + (G.scene === 'town' ? 0.1 : 0)) * dt);
-    h.res = clamp(h.res + st.resRegen * (st.resRegen > 0 ? rk : 1) * dt, 0, st.resMax);
+    const rkr = G.scene !== 'rift' ? 1 : inCombat(h) ? REGEN_COMBAT_RES : REGEN_REST;
+    h.res = clamp(h.res + st.resRegen * (st.resRegen > 0 ? rkr : 1) * dt, 0, st.resMax);
     if (st.barrier) {   // mág: Arkánní bariéra se obnoví po 5 s bez zásahu
       const full = st.maxHp * st.barrier;
       if (G.scene !== 'rift' || G.time - (h.lastHitT || -99) > 5) { if ((h.barrier || 0) < full) h.barrier = Math.min(full, (h.barrier || 0) + full * dt * 2); }

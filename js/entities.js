@@ -247,7 +247,7 @@ function heroHit(m, mult, elem, o = {}) {
   // efekty po zásahu
   if (crit && !o.noProc) {
     if (M.enrageChance && Math.random() < M.enrageChance) triggerEnrage();
-    if (M.critRes && !(h.critResT > G.time)) { h.critResT = G.time + 0.15; h.res = Math.min(st.resMax, h.res + M.critRes); }
+    if (M.critRes && !(h.critResT > G.time)) { h.critResT = G.time + 0.5; h.res = Math.min(st.resMax, h.res + M.critRes); }
   }
   const heal = (o.healPct || 0) + k('skheal');
   if (heal && dmg) healHero(dmg * heal * st.healMul, true);
@@ -477,7 +477,11 @@ function killMonsterInner(m) {
 function onKillTalents(m, st) {
   const M = st.mods, h = G.hero;
   if (!h || h.dead) return;
-  if (M.killRes) h.res = Math.min(st.resMax, h.res + M.killRes);
+  if (M.killRes) {   // zdroj za zabití: nejvýš KILL_RES_CAP za sekundu (jinak plošná kouzla v davu = nekonečná mana)
+    if (!(h.krT > G.time)) { h.krT = G.time + 1; h.krAcc = 0; }
+    const g = Math.min(M.killRes, Math.max(0, KILL_RES_CAP - h.krAcc)); h.krAcc += g;
+    h.res = Math.min(st.resMax, h.res + g);
+  }
   if (M.raiseOnKill && !m.boss && !m.obj && Math.random() < M.raiseOnKill) raiseSkeleton(m.x, m.y, 10);   // Vzkříšení padlých
   if (M.furyExtend) { const b = h.buffs.find(x => x.id === 'bloodfury'); if (b) b.t = Math.min(b.dur + 10, b.t + 1); }
   if (M.killHeal) healHero(st.maxHp * M.killHeal * st.healMul, true);

@@ -169,7 +169,7 @@ const TALENTS = {
         S2c: tC(['Krvavá vichřice', 'Vichřice tě léčí o 3 % poškození.', { skheal_whirl: 0.03 }], ['Bouře ocele', 'Vichřice +20 % plocha a vtahuje nepřátele k tobě.', { skr_whirl: 0.2, whirlPull: 1 }]),
         M1: tP('Mistr dvou čepelí', 'Se dvěma zbraněmi +2,5 % rychlost útoku a +1 % krit. šance.', 3, { dw_spdPct: 0.025, dw_crit: 0.01 }),
         S3c: tC(['Krvavé běsnění', 'Běsnění tě vždy rozzuří.', { skenrage_rampage: 1 }], ['Masakr', 'Běsnění +50 % poškození nepřátelům pod 30 % života.', { skexec_rampage: 0.5 }]),
-        Pe: tP('Neukojitelnost', 'Zabití obnoví 5 zuřivosti.', 2, { killRes: 5 }),
+        Pe: tP('Neukojitelnost', 'Zabití obnoví 2 zuřivosti.', 2, { killRes: 2 }),
         S4: tK('berserk'), S5: tK('roar'),
         Pf: tP('Krvežíznivec', '+0,5 % vysávání života.', 2, { ls: 0.005 }),
         S4e: tE('Zesílený Berserkr', 'Berserkr má o 6 s kratší přebíjení.', { skcd_berserk: 6 }),
@@ -235,7 +235,7 @@ const TALENTS = {
       Ch: tP('Ochranná magie', '+6 % odolnost vůči všem živlům.', 2, { resAll: 0.06 }),
       Ci: tP('Arkánní ozvěna', '+3,5 % šance, že základní útok vystřelí dvakrát.', 2, { doubleChance: 0.035 }),
       CS3e: tE('Zesílená Arkánní koule', 'Výbuch Arkánní koule +30 % plocha.', { skr_aorb: 0.3 }),
-      Cj: tP('Mana z duší', 'Zabití obnoví 4 many.', 2, { killRes: 4 }),
+      Cj: tP('Mana z duší', 'Zabití obnoví 1 manu.', 2, { killRes: 1 }),
       Ck: tC(['Zastavený čas', 'Jednou v každém podzemí tě smrtelný zásah nezabije (vstaneš se 40 % života).', { rebirth: 1 }], ['Arkánní moc', '+7,5 % poškození dovedností (mimo základní útok).', { skillPct: 0.075 }])
     } },
     specs: [
@@ -258,7 +258,7 @@ const TALENTS = {
         S4: tK('meteor'), S5: tK('combust'),
         Pf: tP('Spalující krit', '+6 % krit. poškození.', 2, { critDmg: 0.06 }),
         S4e: tE('Zesílený Meteor', 'Meteor +25 % plocha.', { skr_meteor: 0.25 }),
-        Pg: tP('Ohnivá mysl', 'Kritický zásah obnoví 2 many.', 2, { critRes: 2 }),
+        Pg: tP('Ohnivá mysl', 'Kritický zásah obnoví 1 manu (nejvýš 2× za sekundu).', 2, { critRes: 1 }),
         S5e: tE('Zesílené Spalování', 'Spalování trvá o 4 s déle.', { skdur_combust: 4 }),
         S4c: tC(['Meteorický roj', 'Meteor má o 2 s kratší přebíjení.', { skcd_meteor: 2 }], ['Pád hvězdy', 'Meteor +20 % poškození.', { skd_meteor: 0.2 }]),
         Ph: tC(['Fénix', 'Jednou v každém podzemí povstaneš z popela se 40 % života.', { rebirth: 1 }], ['Pyromanie', '+4 % ohnivé poškození a +1,5 % krit. šance.', { firePct: 0.04, crit: 0.015 }]),
@@ -318,7 +318,7 @@ const TALENTS = {
       Cg: tP('Temná obnova', '+0,2 % života za sekundu.', 2, { regen: 0.002 }),
       CS3: tK('cataclysm'),
       Ch: tP('Stínový závoj', '+6 % odolnost vůči stínu a +2 % úhyb.', 2, { resShadow: 0.06, dodge: 0.02 }),
-      Ci: tP('Duševní pouto', 'Zabití obnoví 4 many.', 2, { killRes: 4 }),
+      Ci: tP('Duševní pouto', 'Zabití obnoví 1 manu.', 2, { killRes: 1 }),
       CS3e: tE('Zesílená Kataklyzma', 'Kataklyzma +25 % plocha a o 3 s kratší přebíjení.', { skr_cataclysm: 0.25, skcd_cataclysm: 3 }),
       Cj: tP('Krutost', '+5 % krit. poškození.', 2, { critDmg: 0.05 }),
       Ck: tC(['Kámen duše', 'Jednou v každém podzemí vstaneš z mrtvých se 40 % života.', { rebirth: 1 }], ['Pakt s temnotou', '+7,5 % poškození dovedností (mimo základní útok).', { skillPct: 0.075 }])
@@ -341,7 +341,7 @@ const TALENTS = {
         S3c: tC(['Dvojí utrpení', 'Nestabilní utrpení vystřelí 2 střely.', { skc_ua: 1 }], ['Zoufalství', 'Nestabilní utrpení zpomalí o 30 %.', { skslow_ua: 0.3 }]),
         Pe: tP('Žízeň po duších', 'Zabití tě vyléčí o 0,5 % života.', 2, { killHeal: 0.005 }),
         S4: tK('harvest'), S5: tK('dsoul'),
-        Pf: tP('Pohlcení duše', 'Zabití obnoví 3 many.', 2, { killRes: 3 }),
+        Pf: tP('Pohlcení duše', 'Zabití obnoví 1 manu.', 2, { killRes: 1 }),
         S4e: tE('Zesílená Žeň duší', 'Žeň duší +25 % plocha.', { skr_harvest: 0.25 }),
         Pg: tP('Morový mág', '+5 % poškození v čase.', 2, { dotPct: 0.05 }),
         S5e: tE('Zesílená Temná duše', 'Temná duše trvá o 4 s déle.', { skdur_dsoul: 4 }),
@@ -353,7 +353,7 @@ const TALENTS = {
         Pk: tP('Temná kůže', '+3 obrana.', 2, { def: 3 }),
         K1: tKEY('Temná sklizeň', 'Poškození v čase +30 %.', { dotPct: 0.3 }),
         K2: tKEY('Epidemie', 'Kletby po smrti přeskočí na 3 další nepřátele a trvají o 2 s déle.', { dotSpread: 3, dotDur: 2 }),
-        K3: tKEY('Vysavač duší', 'Zabití tě vyléčí o 1,5 % života a obnoví 8 many.', { killHeal: 0.015, killRes: 8 })
+        K3: tKEY('Vysavač duší', 'Zabití tě vyléčí o 1,5 % života a obnoví 3 many.', { killHeal: 0.015, killRes: 3 })
       } },
       { id: 'demo', name: 'Démonologie', icon: '👹', desc: 'Démoni po tvém boku a pekelný oheň.', nodes: {
         S1: tK('imp'),
@@ -428,7 +428,7 @@ const TALENTS = {
         S4: tK('strafe'), S5: tK('kshot'),
         Pf: tP('Odstřelovač', '+6 % poškození nepřátelům pod 30 % života.', 2, { execPct: 0.06 }),
         S4e: tE('Zesílená Palba za běhu', 'Palba za běhu trvá o 1,5 s déle.', { skdur_strafe: 1.5 }),
-        Pg: tP('Soustředěná mysl', 'Kritický zásah obnoví 2 soustředění.', 2, { critRes: 2 }),
+        Pg: tP('Soustředěná mysl', 'Kritický zásah obnoví 1 soustředění (nejvýš 2× za sekundu).', 2, { critRes: 1 }),
         S5e: tE('Zesílený Smrtící výstřel', 'Smrtící výstřel má o 2 s kratší přebíjení.', { skcd_kshot: 2 }),
         S4c: tC(['Průstřelná palba', 'Šípy z Palby za běhu proletí 2 nepřáteli a během ní máš +7,5 % krit. šance.', { strafePierce: 2, strafe_crit: 0.075 }], ['Bez oddechu', 'Palba za běhu má o 3 s kratší přebíjení a stojí o 30 % méně.', { skcd_strafe: 3, skcost_strafe: 0.3 }]),
         Ph: tC(['Osamělý vlk', 'Vlk tě nedoprovází, zato máš +20 % útok.', { loneWolf: 0.2 }], ['Multivýstřel', 'Výstřel vystřelí 2 šípy.', { primCount: 1 }]),

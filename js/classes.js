@@ -18,7 +18,7 @@ const CLASSES = {
   },
   mage: {
     name: 'Mág', hp: 0.92, atk: 1.25, def: -1, spd: 1.0, elem: 'arcane', main: ['int'], armor: 'cloth',
-    res: { name: 'Mana', color: '#3a6ae0', max: 100, regen: 1.4, start: 100 },
+    res: { name: 'Mana', color: '#3a6ae0', max: 100, regen: 3, start: 100 },
     weapons: ['orb'], starter: 'orb',   // v1.18: kouzelníci drží jen Knihu kouzel (od v1.20.3 jednoruční, v každé ruce jedna), magii sesílají sami
     colors: ['#6a4ae0', '#43309a'],
     base: ['missile', 'blink'],
@@ -28,7 +28,7 @@ const CLASSES = {
   },
   warlock: {
     name: 'Černokněžník', hp: 1.0, atk: 1.1, def: 0, spd: 1.0, ls: 0.04, elem: 'shadow', main: ['int'], armor: 'cloth',
-    res: { name: 'Mana', color: '#7a3ae0', max: 100, regen: 1.2, start: 100 },
+    res: { name: 'Mana', color: '#7a3ae0', max: 100, regen: 2.8, start: 100 },
     weapons: ['orb'], starter: 'orb',
     colors: ['#2c3a86', '#11132a'],
     base: ['sbolt', 'drain'],
@@ -38,7 +38,7 @@ const CLASSES = {
   },
   hunter: {
     name: 'Lovec', hp: 0.95, atk: 1.0, def: 0, spd: 1.15, elem: 'phys', pet: 'wolf', main: ['agi'], armor: 'leather',
-    res: { name: 'Soustředění', color: '#d8a030', max: 100, regen: 1.6, start: 100 },
+    res: { name: 'Soustředění', color: '#d8a030', max: 100, regen: 3, start: 100 },
     weapons: ['bow', 'dagger', 'sword', 'axe'], starter: 'bow',
     colors: ['#4a7a3a', '#5a3a1e'],
     base: ['shot', 'vault'],
@@ -48,7 +48,7 @@ const CLASSES = {
   },
   druid: {
     name: 'Druid', hp: 1.05, atk: 0.95, def: 2, spd: 1.0, regen: 0.004, elem: 'nature', main: ['int', 'agi'], armor: 'mail',
-    res: { name: 'Duch', color: '#3ab060', max: 100, regen: 1.2, start: 100 },
+    res: { name: 'Duch', color: '#3ab060', max: 100, regen: 2.6, start: 100 },
     weapons: ['staff', 'mace', 'orb', 'dagger'], starter: 'staff',
     colors: ['#7a5a2a', '#3e6a2a'],
     base: ['wrath', 'rejuv'],

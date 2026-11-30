@@ -95,6 +95,7 @@ Změřeno (`python3 tests/balance.py ratio`): hrdina s výbavou ze svého podzem
 | Poškození jedné dovednosti (`skd_`) | – | +10–25 % | +20–25 % (součet na jednu dovednost max. ~+50 %) |
 | Dočasné buffy dovedností | – | – | útok +10–20 %, krit +6–15 %, snížení poškození do 15 % (rasové/obranné do 40 %) |
 
+- **Zdroj (mana, soustředění, duch)** musí omezovat: při neustálém sesílání má dojít zhruba za 5–10 s a pak hrdina střídá kouzla se základním útokem (jako v Diablu – základní útok je zdarma, silná kouzla stojí). Zdroj za zabití: 1–2 za úroveň pasivky, klíčová max. 3, celkem nejvýš 6 za sekundu (`KILL_RES_CAP`) – jinak plošná kouzla v davu dají nekonečnou manu. Zdroj za kritický zásah 1, nejvýš 2× za sekundu. Kontrola: test `python3 tests/mana.py` (spam kouzel na strážce a v davu).
 - Úprava 1.18.2 je v `tools/talent-budget.py` (jednorázový skript, znovu nespouštět). Nové talenty rovnou piš v těchto mezích.
 - Po změně čísel: `node tools/talent-audit.js` (všechny hodnoty podle klíče), pak `python3 tests/balance.py table` a `bot` (podzemí 5, 40, 120, 250).
 - Nepřátel přibývá +3 % za úroveň jen do podzemí 100 (`RIFT.densityMax`) – dál by se skupiny slily v jeden dav a bez velkého léčení by se nedalo přežít.

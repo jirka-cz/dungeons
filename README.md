@@ -52,6 +52,7 @@ Město (obchodník, kovář, truhla, obelisk) → rift zvolené úrovně → pln
 - `PROJEKT.md` a `docs/` – dokumentace pro další vývoj
 
 ## Verze
+- **1.20.4** – mana a ostatní zdroje znovu omezují: zdroj za zabití výrazně menší (Mana z duší 1 místo 4 za úroveň…) a nejvýš 6 za sekundu, takže plošná kouzla v davu už nedávají nekonečnou manu; kritický zásah vrací zdroj nejvýš 2× za sekundu. Na oplátku rychlejší základní obnova (mág 3/s) a v boji se zdroj obnovuje na 60 % (život dál 25 %), takže na strážce zbude víc kouzel než dřív.
 - **1.20.3** – Kniha kouzel je jednoruční: mág a černokněžník ji můžou mít v pravé i levé ruce, tedy i dvě knihy naráz (druhá dává 70 % útoku a plnou sílu dovedností). Útok starých knih se přepočítal na jednoruční.
 - **1.20.2** – obelisk: pole „Vybrat podzemí“ (dřív „Libovolné dokončené podzemí“) má při každém otevření předvyplněné **nejvyšší odemčené** podzemí. Dřív tam bylo poslední dokončené, takže žluté tlačítko Vstoupit spouštělo už hotové podzemí a po strážci se nic neodemklo (zjištěno ze záznamu událostí).
 - **1.20.1** – záznam v Nastavení obsahuje i **události**: načtení hry, výběr postavy, vstup do podzemí, objevení a smrt strážce, dokončení (nejvyšší podzemí před → po), návrat do města (dokončeno, postup, stav strážce) a selhání uložení. Slouží k dohledání, proč se po strážci neodemyká další podzemí.

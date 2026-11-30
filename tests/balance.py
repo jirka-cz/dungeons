@@ -90,7 +90,7 @@ BOT = r"""
       if (h.hp < G.st.maxHp * 0.4) usePotion();
       if (G.portal) { G.input.atk = false; h.target = null; h.path = findPath(G.world, h.x, h.y, G.portal.x, G.portal.y); }
     }
-    update(1/30);
+    update(1/30); if (G.scene === 'rift' && !G.hero.dead) { window.__rs = (window.__rs || 0) + G.hero.res / G.st.resMax; window.__rn = (window.__rn || 0) + 1; if (G.hero.res < 20) window.__low = (window.__low || 0) + 1; }
     if (G.scene !== 'rift') return 'town';
   } return 'rift'; };
   G.headless = true;
@@ -102,9 +102,9 @@ BOT = r"""
     startRift(L);
     const R = G.rift;
     let state = 'rift', ticks = 0;
-    let dPre = null, bossName = null;
+    let dPre = null, bossName = null; window.__rs = 0; window.__rn = 0; window.__low = 0;
     while (state === 'rift' && ticks < cfg.maxTicks) { state = step(300); ticks += 300; if (R.bossSpawned && dPre === null) dPre = R.deaths; if (R.boss) bossName = R.boss.name; }
-    res.push({ L, lvl, preBossDeaths: dPre, bossName, done: R.done, prog: Math.round(R.progress), time: Math.round(R.time), bossT: R.bossT ? Math.round(R.bossT) : '-', deaths: R.deaths,
+    res.push({ L, lvl, bar: G.char.bar.filter(Boolean).join(','), resAvg: Math.round(100 * window.__rs / Math.max(1, window.__rn)) + '%', resLow: Math.round(100 * window.__low / Math.max(1, window.__rn)) + '%', preBossDeaths: dPre, bossName, done: R.done, prog: Math.round(R.progress), time: Math.round(R.time), bossT: R.bossT ? Math.round(R.bossT) : '-', deaths: R.deaths,
       boss: R.boss ? R.boss.name + ' ' + Math.round(R.boss.hp / R.boss.maxHp * 100) + '%' : '-' });
     if (state === 'rift') enterTown();
   }
