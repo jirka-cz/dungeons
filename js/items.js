@@ -472,7 +472,9 @@ function rollKind() {
 
 // Hod afixu: úroveň předmětu zvedá strop (do úrovně 100 až 3×), hod 50–100 % stropu je vychýlený k nízkým hodnotám.
 // Šance na hod nad 90 % stropu: zelený ≈ 7 %, epický ≈ 10 %, legendární/diamantový ≈ 16 %. Průměr 63 / 66 / 72 % stropu.
-function affixRoll(rarity) { return 0.5 + 0.5 * Math.pow(Math.random(), (RARITIES[rarity] || RARITIES.green).q); }
+// Hod hodnoty afixu: nejnižší možný hod roste s raritou (v1.19.3), aby lepší rarita na stejné úrovni byla lepší
+const AFFIX_FLOOR = { gray: 0.5, green: 0.5, purple: 0.65, orange: 0.72, diamond: 0.72, mythic: 0.8 };
+function affixRoll(rarity) { const f = AFFIX_FLOOR[rarity] || 0.5; return f + (1 - f) * Math.pow(Math.random(), (RARITIES[rarity] || RARITIES.green).q); }
 function rollAffixValue(k, ilvl, rarity) {
   const a = affixDef(k);
   const v = (a.vl !== undefined ? a.v0 + a.vl * ilvl : a.v0 * (1 + Math.min(ilvl, 100) / 50)) * affixRoll(rarity);
@@ -614,10 +616,14 @@ function makeItem(ilvl, rarity, uid, forceKind, cls) {
   type = type || K.types[Math.floor(Math.random() * K.types.length)];
   item.slot = kind; item.type = type;
   item.base = rollBase(baseDefsFor(kind, type), ilvl, r.mult);
+  // epické předměty jsou vždy pro nějakou třídu (kvůli hlavnímu atributu níže)
+  if (rarity === 'purple' && !forCls) forCls = Object.keys(CLASSES)[Math.floor(Math.random() * Object.keys(CLASSES).length)];
   const mains = forCls ? classMainStats(forCls) : [];
   const mainKey = mains.length ? mains[Math.floor(Math.random() * mains.length)] : null;
   // legendárky a sety mají vždy hlavní atribut své třídy (silnější než afix)
   if ((item.leg || item.set) && mainKey) item.base[mainKey] = Math.max(2, Math.round(rollAffixValue(mainKey, ilvl, rarity) * (rarity === 'mythic' ? 2.2 : 1.6)));
+  // v1.19.3: epický předmět má navíc vždy hlavní atribut třídy (nad rámec svých 2 náhodných vlastností)
+  else if (rarity === 'purple' && mainKey) item.base[mainKey] = Math.max(1, rollAffixValue(mainKey, ilvl, rarity));
   const legDef = item.leg ? LEGENDARIES.find(l => l.id === item.leg) : null;
   item.affixes = rollAffixes(r.aff, ilvl, Object.keys(item.base).concat(legDef ? Object.keys(legDef.stats) : []), { kind, type, cls: forCls, rarity });
   // chytrá kořist: běžné předměty občas dostanou hlavní atribut třídy místo náhodného afixu

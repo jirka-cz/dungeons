@@ -13,7 +13,7 @@
 |---|---|---|---|---|---|
 | Běžný | šedá | 0 | 1 | 30 | všichni (zbraně podle třídy) |
 | Neobvyklý | zelená | 1 | 1 | 40 | všichni (zbraně podle třídy) |
-| Epický | fialová | 2 | 4 | 50 | všichni (zbraně podle třídy) |
+| Epický | fialová | 2 + hlavní atribut (od v1.19.3) | 4 | 50 | všichni (zbraně podle třídy) |
 | Legendární | oranžová | 3 + hlavní atribut + unikátní efekt | 10 | 60 | jen třídy v `cls` |
 | Diamantový (set) | tyrkysová | 2 + hlavní atribut | 16 | 60 | jen třídy v `cls` |
 
@@ -27,7 +27,7 @@
 | Moudrost | +1,5 % obnovy zdroje za bod (válečník +1 % generování zuřivosti) | – |
 
 - Afix atributu: 3 body × (1 + úroveň/50), strop na úrovni 100 (viz Hody afixů níže). Stejná křivka jako „% útok“, takže hlavní atribut je pro svou třídu o kousek lepší než obecný útok a pro ostatní je slabší.
-- Legendárky a sety mají hlavní atribut své třídy vždy jako základní stat (≈ 1,6× afixu).
+- Legendárky a sety mají hlavní atribut své třídy vždy jako základní stat (≈ 1,6× afixu). **Epické předměty od v1.19.3 také** (1× afixu, navíc ke svým 2 náhodným vlastnostem), aby lepší rarita na stejné úrovni byla lepší.
 - Afix „% života“ (vitalita) z náhodných afixů nahradila Výdrž. Staré předměty s ním fungují dál.
 
 ### Odolnosti na předmětech (v1.4, `RES_ITEM_CAP`)
@@ -136,14 +136,17 @@ Většinu vzácných předmětů dává boss. Čísla jsou spočítaná z herní
 **Co roste s vyšším riftem:** úroveň předmětů (vyšší základní staty a strop afixů do úrovně 100), šance na předmět (+1 % za úroveň), lepší kořist (`riftMf`, zpomaluje se), odemykání rarit (4 / 10 / 16).
 
 ### Hody afixů (v1.5)
-- Hodnota = základ × (1 + úroveň/50, strop na úrovni 100 → max 3×) × hod 50–100 %.
+- Hodnota = základ × (1 + úroveň/50, strop na úrovni 100 → max 3×) × hod. Nejnižší hod roste s raritou (`AFFIX_FLOOR`, od v1.19.3): šedá a zelená 50 %, fialová 65 %, legendární a diamantová 72 %, mýtická 80 %.
 - Hod je vychýlený k nízkým hodnotám (`affixRoll`, `q` v `RARITIES`). Vysoké hodnoty jsou vzácné a nejčastěji je mají legendárky:
 
 | Rarita | Průměrný hod | Šance na hod nad 90 % |
 |---|---|---|
-| Zelená | 62 % | 7 % |
-| Fialová | 66 % | 10 % |
-| Legendární, diamantová | 72 % | 16 % |
+| Zelená | 63 % | 7 % |
+| Fialová | 76 % | 14 % |
+| Legendární, diamantová | 84 % | 29 % |
+| Mýtická | 92 % | 63 % |
+
+- Výsledek (simulace, stejná úroveň, vlastní třída): zelený je lepší než fialový jen ve 0–2 % případů (dřív asi 20 %).
 
 - Příklad „% útok“: úroveň 41 průměr 3,4–3,9 %, max 5,5 % (dřív průměr 5,2 %, max 6,1 %); úroveň 100 průměr 5,6–6,5 %, max 9 % (dřív průměr 8,9 %, max 10,5 %).
 - Starší předměty si hodnoty nechávají.
