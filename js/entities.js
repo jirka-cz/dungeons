@@ -430,6 +430,14 @@ function monsterColors(m) {
 
 function killMonster(m) {
   if (m.dead) return;
+  if (m.boss) {   // strážce: odemčení a portál proběhnou vždy, i kdyby selhala kořist nebo efekty
+    try { killMonsterInner(m); } catch (e) { console.error('Chyba při smrti strážce', e); }
+    finally { if (!G.rift.done) bossDefeated(m); }
+    return;
+  }
+  killMonsterInner(m);
+}
+function killMonsterInner(m) {
   m.dead = true;
   sfx(m.boss ? 'explode' : 'die');
   const st = G.st;
@@ -462,7 +470,7 @@ function killMonster(m) {
   }
   if (m.elite && m.elite.includes('molten')) hazard({ x: m.x, y: m.y, r: 30, delay: 1.1, dmg: m.atk * 1.6, elem: 'fire', color: '#ff6a2a' });
   if (m.ai === 'exploder' && !m.exploded) explodeBloater(m);
-  if (m.boss) bossDefeated(m);
+  if (m.boss && !G.rift.done) bossDefeated(m);
 }
 
 function onKillTalents(m, st) {

@@ -155,7 +155,9 @@ function updateShrinesFor(h) {
 // Pojistka: když už v riftu nezbývá nikdo, kdo dává postup, objeví se strážce i tak
 function checkRiftStuck() {
   const R = G.rift;
-  if (R.done || R.bossSpawned) return;
+  if (R.done) return;
+  // strážce bez života, který z nějakého důvodu neumřel → dokončit podzemí
+  if (R.bossSpawned) { const b = R.boss; if (b && (b.dead || b.hp <= 0)) { if (!b.dead) killMonster(b); else bossDefeated(b); } return; }
   if (G.monsters.some(m => !m.dead && m.pts > 0)) return;
   R.progress = RIFT.progressGoal;
   spawnBoss();
@@ -172,30 +174,33 @@ function addProgress(p) {
 
 function bossDefeated(m) {
   const R = G.rift;
+  if (R.done) return;
   R.done = true; R.boss = null;
-  sfx('portal');
-  // konec souboje: zmizí objekty bosse, hák a prokletí, světlo se vrátí
-  G.monsters.forEach(o => { if (o.obj) { o.dead = true; burst(o.x, o.y, '#ffffff', 12, 50); } });
-  G.offstage = [];
-  G.heroes.forEach(h => { h.hooked = null; h.curse = null; });
-  G.hazards = G.hazards.filter(z => !z.src || z.src !== m);
-  // velkolepá smrt
-  const col = BOSS_LOOK[m.boss] ? BOSS_LOOK[m.boss].color : '#ffd060';
-  beamFx(m.x, m.y, col, 1.2, 30); flashFx(m.x, m.y - 10, 90, col, 0.5);
-  [40, 75, 110].forEach((r, i) => ringFx(m.x, m.y, r, i % 2 ? '#ffd060' : col, 0.5 + i * 0.2, 3));
-  burst(m.x, m.y - 12, col, 80, 170, { glow: true }); shake(9);
-  G.portal = nearestFree(G.world, m.x, m.y, 7);
-  // odměna a odemčení další úrovně pro každého hrdinu v riftu
+  // nejdřív odemčení další úrovně a portál (aby je nic dalšího nemohlo zablokovat), pak efekty a odměny
   let was = 0, now = 0;
   eachHero(h => {
     const ch = G.char, w = ch.maxRift;
     ch.maxRift = Math.max(ch.maxRift, R.level + 1);
-    vendorRiftDone(ch);
-    netReward({ maxRift: ch.maxRift, vendor: 1 });
-    gainXP(60 * riftXpMul(R.level) * xpRate(R.level) * G.st.xpMul);
     if (h === G.me) { was = w; now = ch.maxRift; }
+    try { netReward({ maxRift: ch.maxRift, vendor: 1 }); vendorRiftDone(ch); } catch (e) { console.error(e); }
   });
+  try { G.portal = nearestFree(G.world, m.x, m.y, 7); } catch (e) { G.portal = { x: m.x, y: m.y }; }
   G.bannerBig = { text: 'Podzemí dokončeno!', sub: now > was ? `Odemčeno podzemí ${now}` : 'Portál do města je otevřen', t: 0, color: '#ffd060' };
+  persist();
+  try {
+    sfx('portal');
+    // konec souboje: zmizí objekty bosse, hák a prokletí, světlo se vrátí
+    G.monsters.forEach(o => { if (o.obj) { o.dead = true; burst(o.x, o.y, '#ffffff', 12, 50); } });
+    G.offstage = [];
+    G.heroes.forEach(h => { h.hooked = null; h.curse = null; });
+    G.hazards = G.hazards.filter(z => !z.src || z.src !== m);
+    // velkolepá smrt
+    const col = BOSS_LOOK[m.boss] ? BOSS_LOOK[m.boss].color : '#ffd060';
+    beamFx(m.x, m.y, col, 1.2, 30); flashFx(m.x, m.y - 10, 90, col, 0.5);
+    [40, 75, 110].forEach((r, i) => ringFx(m.x, m.y, r, i % 2 ? '#ffd060' : col, 0.5 + i * 0.2, 3));
+    burst(m.x, m.y - 12, col, 80, 170, { glow: true }); shake(9);
+    eachHero(() => gainXP(60 * riftXpMul(R.level) * xpRate(R.level) * G.st.xpMul));
+  } catch (e) { console.error('Chyba po porážce strážce', e); }
   persist();
 }
 

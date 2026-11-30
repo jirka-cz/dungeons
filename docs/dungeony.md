@@ -112,7 +112,8 @@ Náhodně v riftu, dotykem dají dočasný bonus:
 
 ## Postup a pojistka (v1.6.1)
 - `populateRift` rozmisťuje skupiny (od 1.10.0 velké, viz Jatka) s rozestupem 7 dlaždic; když se na malou mapu nevejde dost nepřátel (cíl je 145 % postupu), rozestup se postupně zmenší až na 3.
-- `checkRiftStuck` (jednou za sekundu): když v riftu nezbývá nikdo, kdo dává postup, a boss ještě nebyl, postup se doplní na 100 % a boss se objeví.
+- `checkRiftStuck` (jednou za sekundu): když v riftu nezbývá nikdo, kdo dává postup, a boss ještě nebyl, postup se doplní na 100 % a boss se objeví. Od 1.19.4 také: když má boss nulový život a neumřel, podzemí se dokončí.
+- Porážka bosse (od 1.19.4): `killMonster` u bosse vždy zavolá `bossDefeated` (i když selže kořist či efekty) a `bossDefeated` nejdřív odemkne další úroveň, otevře portál a uloží hru, teprve pak efekty a XP.
 
 ## Otevřené nápady
 - Odměny navíc za porážku bosse bez smrti, žebříček časů, bossové vázaní na téma mapy.
