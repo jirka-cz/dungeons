@@ -27,7 +27,7 @@ const ITEM_TYPES = {
   staff:      { noun: 'Hůl:f',              icon: 'staff',      hand: 2 },
   bow:        { noun: 'Luk:m',              icon: 'bow',        hand: 2 },
   shield:     { noun: 'Štít:m',             icon: 'shield', base: [['block', 0.05, 0.0005, false, 0.2], ['def', 1, 0.15]] },
-  orb:        { noun: 'Kniha kouzel:f',     icon: 'orb',        hand: 2, base: [['skillPct', 0.06, 0.002, false, 0.4]] },   // v1.18: obouruční zbraň mága a černokněžníka (útok jako hůl + síla dovedností)
+  orb:        { noun: 'Kniha kouzel:f',     icon: 'orb',        hand: 1, base: [['skillPct', 0.06, 0.002, false, 0.4]] },   // v1.20.3: jednoruční zbraň mága a černokněžníka, smí v obou rukách (dvě knihy) (útok jako hůl + síla dovedností)
   // Zbroj má 4 materiály (v1.19, jako WoW): látka < kůže < kroužky < plát. Třída nosí svůj materiál a všechny lehčí.
   helm:       { noun: 'Helma:f',               icon: 'helm',   armor: 'plate' },
   coif:       { noun: 'Kroužková kukla:f',     icon: 'helm',   armor: 'mail' },

@@ -43,6 +43,13 @@ JS = r"""(() => { const r = {};
   r.drops = { wand, heavy, nonBook };
   // nová postava mága začíná s knihou v pravé ruce
   const nc = newChar('N', 'elf', 'mage', G.save); r.starter = nc.equip.main.type + ':' + nc.equip.main.slot + ':' + itemHand(nc.equip.main);
+  // v1.20.3: kniha je jednoruční – dvě knihy naráz, staré knihy přepočítaný útok (5.7 → 3, 11 → 6)
+  const b1 = makeItem(10, 'green', G.save.nextUid++, 'weapon', 'mage'), b2 = makeItem(10, 'green', G.save.nextUid++, 'weapon', 'mage');
+  r.twoBooks = handsOk(b1, b2, false);
+  const old = JSON.parse(JSON.stringify(G.save)); delete old.orb1h1203;
+  const ob = n => ({ uid: G.save.nextUid++, rarity: 'green', ilvl: 5, slot: 'weapon', type: 'orb', base: { atk: n, skillPct: 0.07 }, affixes: {}, name: 'Kniha' });
+  old.stash = [ob(6)]; const oc = newChar('O', 'human', 'mage', G.save); oc.equip = { main: ob(11) }; old.chars = [oc];
+  const ms = migrateSave(old); r.oldBookAtk = [ms.stash[0].base.atk, ms.chars[0].equip.main.base.atk];
   return r; })()"""
 async def main():
     async with async_playwright() as p:
@@ -58,6 +65,6 @@ async def main():
               and r['druid'].get('chest') == 'mail:50' and 'head' not in r['druid'] and 'legs' in r['druid'] and 'helm' in r['druidInv'] and r['druid2'] == ['chest']
               and u['druidMail'] and not u['druidHelm'] and not u['mageVest'] and u['hunterVest'] and not u['hunterCoif'] and u['druidCoif'] and u['druidHood'] and r['druidBadDrops'] == 0
               and not u['magePlate'] and not u['hunterMail'] and not u['druidPlate'] and u['warriorPlate'] and u['mageRobe'] and not u['mageStaff'] and not u['mageSword'] and u['mageOrb']
-              and r['drops'] == {'wand': 0, 'heavy': 0, 'nonBook': 0} and r['starter'] == 'orb:weapon:2')
+              and r['drops'] == {'wand': 0, 'heavy': 0, 'nonBook': 0} and r['starter'] == 'orb:weapon:1' and r['twoBooks'] and r['oldBookAtk'] == [3, 6])
         print('ok', ok, 'errors', errs[:5]); await b.close()
 asyncio.run(main())

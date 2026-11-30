@@ -8,7 +8,7 @@ function newSave() {
     v: SAVE_VERSION,
     chars: [], current: -1,
     gold: 0, stash: [], nextUid: 1,
-    resCap14: true, orbFix118: true, uniqFix1181: true, uniqFix119: true,
+    resCap14: true, orbFix118: true, orb1h1203: true, uniqFix1181: true, uniqFix119: true,
     settings: { autoSell: { gray: false, green: false, purple: false, orange: false, diamond: false }, dmgNumbers: true, sound: true, autoAttack: false, sellFix103: true },
     lastSeen: Date.now()
   };
@@ -36,6 +36,13 @@ function migrateSave(s) {
   out.settings.autoSell = Object.assign(newSave().settings.autoSell, (s.settings || {}).autoSell || {});
   // v1.0.3: automatický prodej je nově ve výchozím stavu vypnutý (jednorázově vypnout i ve starších uloženích)
   if (!(s.settings || {}).sellFix103) { for (const r in out.settings.autoSell) out.settings.autoSell[r] = false; out.settings.sellFix103 = true; }
+  // v1.20.3: kniha je jednoruční – útok starých knih (počítaný jako obouruční; dřív než ostatní převody, ty už počítají jednoruční) se přepočítá na jednoruční
+  if (!s.orb1h1203) {
+    const fix = it => { if (it && it.type === 'orb' && it.base && it.base.atk) it.base.atk = Math.max(1, Math.round(it.base.atk * WEAPON_ATK[1] / WEAPON_ATK[2])); };
+    out.stash.forEach(fix);
+    out.chars.forEach(ch => { Object.values(ch.equip || {}).forEach(fix); (ch.inv || []).forEach(fix); ((ch.vendor && ch.vendor.stock) || []).forEach(fix); });
+    out.orb1h1203 = true;
+  }
   out.chars.forEach(ch => {
     ch.bar = ch.bar || [];
     while (ch.bar.length < 8) ch.bar.push(null);   // v1.15: lišta má 8 pozic (LMB, RMB, 1–6)
@@ -108,7 +115,7 @@ function migrateSave(s) {
   return out;
 }
 
-// v1.18: Kniha kouzel je obouruční zbraň – staré knihy (levá ruka, bez útoku) dostanou útok podle úrovně a rarity
+// v1.18: Kniha kouzel je zbraň – staré knihy (levá ruka, bez útoku) dostanou útok podle úrovně a rarity
 // v1.18.1: legendárka/set, jejíž typ se změnil (hůl → kniha, plát → kroužková…), dostane nový typ a základ (hlavní atribut zůstává)
 function syncUniqueType(it) {
   if (!it || (!it.leg && !it.set)) return;
@@ -124,7 +131,7 @@ function syncUniqueType(it) {
 function convertOldBook(it) {
   if (!it || it.type !== 'orb' || it.slot !== 'offhand') return;
   it.slot = 'weapon';
-  it.base = Object.assign(rollBase([['atk', WEAPON_ATK[2], 0, true]], it.ilvl || 1, (RARITIES[it.rarity] || RARITIES.gray).mult), it.base);
+  it.base = Object.assign(rollBase([['atk', WEAPON_ATK[1], 0, true]], it.ilvl || 1, (RARITIES[it.rarity] || RARITIES.gray).mult), it.base);
 }
 
 function loadSave() {

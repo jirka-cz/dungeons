@@ -5,7 +5,7 @@
 - **Zbraně:** obouruční zbraň dává ≈ 1,9× útoku jednoruční. Zbraň v druhé ruce dává 70 % útoku (dvě zbraně).
 - Třída smí nosit jen své typy zbraní a jen legendárky a sety určené pro ni (`canClassUse`).
 - **Od v1.19 má zbroj 4 materiály** (jako WoW): látka < kůže < kroužky < plát. Třída nosí svůj materiál (`armor` v `CLASSES`) a všechny lehčí: **mág a černokněžník jen látku, lovec kůži, druid kroužky, válečník plát.** Kontroluje `canWearArmorType`.
-- **Od v1.18 drží mág a černokněžník jen Knihu kouzel** – obouruční zbraň v pravé ruce (útok jako hůl + síla dovedností). Magii sesílají sami, hůl, meč ani dýku nedrží. **Hůlka je vyřazená** (nepadá, typ zůstává jen kvůli starým předmětům).
+- **Od v1.18 drží mág a černokněžník jen Knihu kouzel** – od v1.20.3 **jednoruční** zbraň (útok jako jednoruční zbraň + síla dovedností), smí v pravé i levé ruce, takže můžou nosit dvě knihy (kniha v levé ruce dává 70 % útoku jako každá zbraň v levé ruce, sílu dovedností celou). Magii sesílají sami, hůl, meč ani dýku nedrží. **Hůlka je vyřazená** (nepadá, typ zůstává jen kvůli starým předmětům).
 - **Batoh** má 40 míst, **truhla** 60 (sdílená).
 
 ### Rarity (`RARITIES`)
@@ -162,6 +162,7 @@ Většinu vzácných předmětů dává boss. Čísla jsou spočítaná z herní
 - **Sety** (S1): znak setu v jeho barvě vlevo nahoře (`color`, `glyph` v `SETS`): Titán bronzový štít, Arcimág modrá hvězda, Stínový lovec zelená kápě, Pakt Prázdnoty fialový pentagram, Strážce Hvozdu zelený list.
 - **Ohnisko** se od v1.12 jmenuje **Kniha kouzel** (starší předměty si název nechávají).
 - **v1.19:** lovecké a druidí sety a Boty Větrného běžce jsou kožené (čapka, rukavice, kalhoty, boty). Staré kusy se převedou samy (`syncUniqueType`, migrace `gearRules119`/`uniqFix119`), nevhodné nasazené kusy jdou do batohu.
+- **v1.20.3:** Kniha kouzel je jednoruční, smí do obou rukou. Útok starých knih se přepočítal z obouručního na jednoruční (×3/5,7, migrace `orb1h1203`).
 - **v1.18:** Kniha kouzel je obouruční zbraň (dřív levá ruka). Sety upravené: Arcimág, Pakt Prázdnoty, Věčný plamen a Spálený král mají místo hole/hůlky/dýky knihu (Spálený král místo druhé knihy rukavice), Stínový lovec a Rudý měsíc lehké sandály a vestu místo těžkých kusů. Fénixova zbroj je od v1.18.1 kroužková a Nohavice Kamenné kůže kalhoty (sdílí je válečník a druid). Legendárky a sety se změněným typem se při načtení převedou na nový typ, hlavní atribut zůstane (`syncUniqueType`). Migrace `gearRules118`/`gearRules1181`/`orbFix118`/`uniqFix1181`: staré knihy dostanou útok, nevhodné nasazené kusy jdou do batohu a kouzelník, který přišel o zbraň, dostane knihu stejné úrovně (nejvýš epickou).
 
 ### Mýtický tier (v1.12)

@@ -19,7 +19,7 @@ const CLASSES = {
   mage: {
     name: 'Mág', hp: 0.92, atk: 1.25, def: -1, spd: 1.0, elem: 'arcane', main: ['int'], armor: 'cloth',
     res: { name: 'Mana', color: '#3a6ae0', max: 100, regen: 1.4, start: 100 },
-    weapons: ['orb'], starter: 'orb',   // v1.18: kouzelníci drží jen Knihu kouzel (obouruční), magii sesílají sami
+    weapons: ['orb'], starter: 'orb',   // v1.18: kouzelníci drží jen Knihu kouzel (od v1.20.3 jednoruční, v každé ruce jedna), magii sesílají sami
     colors: ['#6a4ae0', '#43309a'],
     base: ['missile', 'blink'],
     barrier: 0.15,
