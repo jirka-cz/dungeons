@@ -431,6 +431,7 @@ function monsterColors(m) {
 function killMonster(m) {
   if (m.dead) return;
   if (m.boss) {   // strážce: odemčení a portál proběhnou vždy, i kdyby selhala kořist nebo efekty
+    errLogEvent(`Strážce ${m.name} zabit (podzemí ${G.rift.level})`);
     try { killMonsterInner(m); } catch (e) { console.error('Chyba při smrti strážce', e); }
     finally { if (!G.rift.done) bossDefeated(m); }
     return;

@@ -914,7 +914,7 @@ function npcProximity() {
   });
 }
 
-function persist() { if (!G.headless && G.save) writeSave(G.save); }
+function persist() { return !G.headless && G.save ? writeSave(G.save) : false; }
 
 // ---------- Hlavní smyčka ----------
 
@@ -938,6 +938,7 @@ function frame(now) {
 
 function init() {
   G.save = loadSave();
+  errLogEvent(`Hra načtena (verze ${GAME_VERSION}): ${G.save.chars.map(c => c.name + ' – nejvyšší podzemí ' + c.maxRift).join(', ') || 'bez postav'}`);
   initCanvas();
   initInput();
   bindUi();

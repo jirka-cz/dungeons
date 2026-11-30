@@ -4,6 +4,25 @@
 const ERRLOG_KEY = 'wd_errlog', ERRLOG_MAX = 20;
 let ErrLog = [];
 try { ErrLog = JSON.parse(localStorage.getItem(ERRLOG_KEY) || '[]') || []; } catch (e) { ErrLog = []; }
+// Události (od 1.20.1): průběh podzemí a ukládání – aby šlo dohledat i potíže, které nejsou chybou kódu
+const EVLOG_KEY = 'wd_evlog', EVLOG_MAX = 40;
+let EvLog = [];
+try { EvLog = JSON.parse(localStorage.getItem(EVLOG_KEY) || '[]') || []; } catch (e) { EvLog = []; }
+function errLogEvent(msg) {
+  try {
+    const d = new Date(), t = d.toLocaleDateString('cs-CZ') + ' ' + d.toLocaleTimeString('cs-CZ');
+    EvLog.unshift({ t, msg: String(msg).slice(0, 300) }); EvLog.length = Math.min(EvLog.length, EVLOG_MAX);
+    localStorage.setItem(EVLOG_KEY, JSON.stringify(EvLog));
+  } catch (e) {}
+}
+// Krátký popis postavy pro události: jméno, nejvyšší podzemí a jestli je postava opravdu ta v uložení
+function evChar() {
+  try {
+    const c = G.char; if (!c) return 'bez postavy';
+    const inSave = G.save && G.save.chars && G.save.chars[G.save.current] === c;
+    return `${c.name} úr. ${c.level}, nejvyšší podzemí ${c.maxRift}${inSave ? '' : ' (POSTAVA NENÍ V ULOŽENÍ)'}`;
+  } catch (e) { return '?'; }
+}
 
 // Kde ve hře se chyba stala (scéna, podzemí, boss, postava)
 function errContext() {
@@ -46,12 +65,12 @@ function errLogAdd(msg, err, where) {
 }
 
 function errLogText() {
-  if (!ErrLog.length) return 'Záznam chyb je prázdný.';
   const ua = typeof navigator !== 'undefined' ? navigator.userAgent : '';
-  return `World & Dungeons – záznam chyb (${ErrLog.length}), verze ${typeof GAME_VERSION !== 'undefined' ? GAME_VERSION : '?'}\n${ua}\n\n` +
-    ErrLog.map((e, i) => `${i + 1}) ${e.t} · verze ${e.v}${e.n > 1 ? ` · ${e.n}×` : ''}\n   ${e.msg}\n   kde: ${e.at || '?'}\n   ve hře: ${e.ctx || '?'}`).join('\n\n');
+  const errs = ErrLog.length ? ErrLog.map((e, i) => `${i + 1}) ${e.t} · verze ${e.v}${e.n > 1 ? ` · ${e.n}×` : ''}\n   ${e.msg}\n   kde: ${e.at || '?'}\n   ve hře: ${e.ctx || '?'}`).join('\n\n') : '(žádné chyby)';
+  const evs = EvLog.length ? EvLog.map(e => `${e.t}  ${e.msg}`).join('\n') : '(žádné události)';
+  return `World & Dungeons – záznam, verze ${typeof GAME_VERSION !== 'undefined' ? GAME_VERSION : '?'}\n${ua}\n\nCHYBY (${ErrLog.length})\n${errs}\n\nUDÁLOSTI (nejnovější nahoře)\n${evs}`;
 }
-function errLogClear() { ErrLog = []; try { localStorage.removeItem(ERRLOG_KEY); } catch (e) {} }
+function errLogClear() { ErrLog = []; EvLog = []; try { localStorage.removeItem(ERRLOG_KEY); localStorage.removeItem(EVLOG_KEY); } catch (e) {} }
 
 window.addEventListener('error', ev => {
   const where = ev.error ? errStack(ev.error) : (ev.filename ? String(ev.filename).split('/').pop() + ':' + ev.lineno + ':' + ev.colno : '');

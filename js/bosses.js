@@ -67,6 +67,7 @@ function spawnBoss(forceId) {
   G.monsters.push(m);
   sfx('boss');
   R.boss = m; R.bossT = R.time; R.bossName = B.name;
+  errLogEvent(`Strážce ${B.name} se objevil (podzemí ${L}, život ${m.maxHp})`);
   ringFx(m.x, m.y, 70, '#ff4040', 0.8, 3); ringFx(m.x, m.y, 40, '#ffb060', 0.6, 2);
   beamFx(m.x, m.y, BOSS_LOOK[id].color, 0.9, 26);
   shake(5);

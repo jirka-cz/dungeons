@@ -40,6 +40,10 @@ function addClassPets() {
 }
 
 function enterTown() {
+  if (G.scene === 'rift' && G.rift) {
+    const R = G.rift, b = R.boss;
+    errLogEvent(`Návrat do města z podzemí ${R.level}: ${R.done ? 'dokončeno' : 'nedokončeno'}, postup ${Math.round(R.progress || 0)} %, strážce ${R.bossSpawned ? (R.done ? 'poražen' : b ? `žije (${b.dead ? 'mrtvý bez dokončení' : Math.round(b.hp / b.maxHp * 100) + ' %'})` : 'zmizel') : 'nebyl'} · ${evChar()}`);
+  }
   resetEntities();
   G.scene = 'town';
   G.world = genTown();
@@ -55,6 +59,7 @@ function enterTown() {
 }
 
 function startRift(level) {
+  errLogEvent(`Vstup do podzemí ${level} · ${evChar()}`);
   resetEntities();
   const themeId = pick(Object.keys(THEMES));
   G.scene = 'rift';
@@ -182,11 +187,12 @@ function bossDefeated(m) {
     const ch = G.char, w = ch.maxRift;
     ch.maxRift = Math.max(ch.maxRift, R.level + 1);
     if (h === G.me) { was = w; now = ch.maxRift; }
+    errLogEvent(`Podzemí ${R.level} dokončeno: nejvyšší podzemí ${w} → ${ch.maxRift} (${ch.name})`);
     try { netReward({ maxRift: ch.maxRift, vendor: 1 }); vendorRiftDone(ch); } catch (e) { console.error(e); }
   });
   try { G.portal = nearestFree(G.world, m.x, m.y, 7); } catch (e) { G.portal = { x: m.x, y: m.y }; }
+  if (!persist() && !G.headless) errLogEvent('Uložení po dokončení podzemí SELHALO');
   G.bannerBig = { text: 'Podzemí dokončeno!', sub: now > was ? `Odemčeno podzemí ${now}` : 'Portál do města je otevřen', t: 0, color: '#ffd060' };
-  persist();
   try {
     sfx('portal');
     // konec souboje: zmizí objekty bosse, hák a prokletí, světlo se vrátí

@@ -146,6 +146,7 @@ function playChar(i) {
   const c = G.save.chars[G.save.current];
   if (!c) return;
   G.char = c; invalidate();
+  errLogEvent(`Vybrána postava ${evChar()}`);
   if (isTouchUi() && G.save.settings.autoFullscreen !== false && !isFs() && !G.headless) toggleFullscreen(true);   // na mobilu rovnou přes celou obrazovku
   $('menu').hidden = true; $('hud').hidden = false;
   buildHud();
@@ -871,8 +872,8 @@ function showSettings() {
     <p class="muted small">Hra se ukládá automaticky do tohoto prohlížeče. Na jiné zařízení (třeba do mobilu) přeneseš postavy krátkým kódem.</p>
     <button onclick="showTransfer()">⇄ Přenos postav</button>
     <h3>Záznam chyb</h3>
-    <p class="muted small">${ErrLog.length ? `Hra zaznamenala ${ErrLog.length} ${ErrLog.length === 1 ? 'chybu' : ErrLog.length < 5 ? 'chyby' : 'chyb'} (poslední ${ErrLog[0].t}). Zkopíruj záznam a vlož ho do chatu s Claudem.` : 'Zatím žádné chyby. Když se ve hře něco pokazí, objeví se tady.'}</p>
-    ${ErrLog.length ? `<textarea id="err-log" class="err-log" readonly>${errLogText().replace(/&/g, '&amp;').replace(/</g, '&lt;')}</textarea>
+    <p class="muted small">${ErrLog.length ? `Hra zaznamenala ${ErrLog.length} ${ErrLog.length === 1 ? 'chybu' : ErrLog.length < 5 ? 'chyby' : 'chyb'} (poslední ${ErrLog[0].t}). Zkopíruj záznam a vlož ho do chatu s Claudem.` : `Zatím žádné chyby. ${EvLog.length ? 'Pod tím je průběh posledních podzemí – když něco nefunguje, zkopíruj ho a pošli Claudovi.' : 'Když se ve hře něco pokazí, objeví se tady.'}`}</p>
+    ${ErrLog.length || EvLog.length ? `<textarea id="err-log" class="err-log" readonly>${errLogText().replace(/&/g, '&amp;').replace(/</g, '&lt;')}</textarea>
     <div class="actions"><button class="primary" onclick="copyErrLog()">Zkopírovat záznam</button><button onclick="errLogClear();showSettings()">Smazat</button></div>` : ''}
     <div class="actions"><button onclick="closeMenu()">Zavřít</button></div>`);
   checkLatestVersion();
