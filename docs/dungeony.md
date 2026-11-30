@@ -3,7 +3,7 @@
 Ve hře se rifty jmenují **Podzemí** (od 1.7.2). V kódu a v dokumentaci zůstává slovo rift.
 
 ## Jak to funguje teď (v1.6.0)
-- Na obelisku ve městě si hráč zvolí úroveň riftu: nejvyšší odemčenou, poslední dokončenou, nebo libovolnou dokončenou (tlačítka −10 / − / + / +10 nebo napsat číslo; od 1.7.0). Poražením strážce se odemkne další úroveň.
+- Na obelisku ve městě si hráč zvolí úroveň riftu: nejvyšší odemčenou, poslední dokončenou, nebo libovolnou (pole „Vybrat podzemí“, tlačítka −10 / − / + / +10 nebo napsat číslo; od 1.7.0). Od 1.20.2 je v poli při každém otevření předvyplněné nejvyšší odemčené (dřív poslední dokončené – žluté Vstoupit pak spouštělo hotové podzemí). Poražením strážce se odemkne další úroveň.
 - Ve hře více hráčů (příprava od 1.7.0, viz `docs/kooperace.md`) přidá každý další hráč +10 % nepřátel, jejich života a poškození.
 - Rift je náhodná mapa s náhodným tématem.
 - **Kořist z nepřátel:** koule zdraví (vyléčí 20 % života) a od v1.16 **lahvička many** (modrá, doplní 25 % many nebo jiného zdroje, válečníkovi zuřivost; `GLOBE_RES`). Běžný nepřítel 5 % (v davu polovina), elita 45 %, objekty 15 %.

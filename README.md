@@ -52,6 +52,7 @@ Město (obchodník, kovář, truhla, obelisk) → rift zvolené úrovně → pln
 - `PROJEKT.md` a `docs/` – dokumentace pro další vývoj
 
 ## Verze
+- **1.20.2** – obelisk: pole „Vybrat podzemí“ (dřív „Libovolné dokončené podzemí“) má při každém otevření předvyplněné **nejvyšší odemčené** podzemí. Dřív tam bylo poslední dokončené, takže žluté tlačítko Vstoupit spouštělo už hotové podzemí a po strážci se nic neodemklo (zjištěno ze záznamu událostí).
 - **1.20.1** – záznam v Nastavení obsahuje i **události**: načtení hry, výběr postavy, vstup do podzemí, objevení a smrt strážce, dokončení (nejvyšší podzemí před → po), návrat do města (dokončeno, postup, stav strážce) a selhání uložení. Slouží k dohledání, proč se po strážci neodemyká další podzemí.
 - **1.20.0** – Nastavení: nahoře verze hry a jestli je nejnovější (porovná se s webem, případně tlačítko Obnovit hru); dole **Záznam chyb** – hra si pamatuje posledních 20 chyb (čas, verze, místo v kódu, kde ve hře: podzemí, boss, postava), přežije obnovení stránky, tlačítko Zkopírovat záznam a Smazat. Chyba v jednom snímku hru už nezastaví – zapíše se a hra běží dál.
 - **1.19.4** – pojistka odemčení dalšího podzemí: po porážce strážce se nejdřív odemkne další úroveň, otevře portál a hra se uloží, teprve potom padá kořist a běží efekty. Když by při smrti strážce cokoli selhalo, odemčení už proběhlo. Strážce, kterému klesne život na nulu a neumře, podzemí stejně dokončí (kontrola jednou za sekundu).

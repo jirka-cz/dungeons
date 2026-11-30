@@ -509,13 +509,13 @@ function showRiftSelect() {
       <div class="actions"><button class="primary" onclick="hideModal();netSend({ t: 'rejoin' })">Připojit se k družině</button><button onclick="closeMenu()">Zavřít</button></div>`, false, 'obelisk');
     return;
   }
-  UI.riftSel = clamp(UI.riftSel || done || 1, 1, max);
+  UI.riftSel = max;   // předvyplněné je vždy nejvyšší odemčené – žluté Vstoupit tak nespustí omylem staré podzemí
   const row = (L, note, top) => `<button class="rift-row ${top ? 'top' : ''}" onclick="hideModal();riftGo(${L})">
       <b>Podzemí ${L}</b><span>${note} · <span class="${ch.level < recLevel(L) ? 'gap-bad' : ''}">doporučená úroveň ${recLevel(L)}</span></span><span class="loot">${riftLootText(L)}</span></button>`;
   const rows = [row(max, max > 1 ? 'Nejvyšší odemčené – posuň se dál' : 'První podzemí', true)];
   if (done >= 1) rows.push(row(done, 'Poslední dokončené'));
   const pick = max > 1 ? `<div class="rift-pick">
-      <div class="rp-head">Libovolné dokončené podzemí</div>
+      <div class="rp-head">Vybrat podzemí</div>
       <div class="rp-ctl">
         <button onclick="riftSelStep(-10)">−10</button><button onclick="riftSelStep(-1)">−</button>
         <input id="rift-lvl" type="number" inputmode="numeric" min="1" max="${max}" value="${UI.riftSel}" oninput="riftSelSet(this.value)" onkeydown="if(event.key==='Enter'){hideModal();riftGo(UI.riftSel)}">

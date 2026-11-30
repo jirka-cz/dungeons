@@ -19,7 +19,7 @@ async def run(p, name, vp, touch):
     await pg.fill('#rift-lvl', '99'); b2 = await pg.evaluate('UI.riftSel')
     await pg.fill('#rift-lvl', '7'); await pg.press('#rift-lvl', 'Enter'); await pg.wait_for_timeout(100)
     st = await pg.evaluate('[G.scene, G.rift.level]')
-    print(name, 'rows', rows, 'steps 44-20+1 =', a, 'clamp 99 ->', b2, 'enter ->', st, 'errors', errs)
+    print(name, 'rows', rows, 'steps 45-20+1 =', a, 'clamp 99 ->', b2, 'enter ->', st, 'errors', errs)
     await b.close()
 
 async def main():
