@@ -25,8 +25,8 @@ Povolené kombinace: `RACE_CLASSES` a `raceAllows()` v `js/data.js`. Obrazovka t
 | Třída | Zdroj | Element | Hlavní atribut | Zbroj | Zbraně | Výchozí dovednosti | Třídní rys |
 |---|---|---|---|---|---|---|---|
 | Válečník | Zuřivost (útoky ji generují, sama klesá) | fyzické | Síla | plát (a lehčí) | meč, sekera, palcát, obouruční meč/kladivo, štít | Sek, Drtivý skok | **Železná kůže**: -25 % přijatého poškození (`dr`, mimo strop 60 %) |
-| Mág | Mana | arkána | Intelekt | jen látka | jen Kniha kouzel (jednoruční, i dvě) | Magická střela, Teleport | **Arkánní bariéra**: štít 15 % života, obnoví se po 5 s bez zásahu (`barrier`) |
-| Černokněžník | Mana, vysává 4 % života | stín | Intelekt | jen látka | jen Kniha kouzel (jednoruční, i dvě) | Stínový šíp, Vysátí | **Temný pakt**: DoT léčí o 10 % svého poškození (`dotLeech`) |
+| Mág | Mana | arkána | Intelekt | jen látka | Kniha kouzel (levá ruka) + hůl, jednoruční meč nebo palcát | Magická střela, Teleport | **Arkánní bariéra**: štít 15 % života, obnoví se po 5 s bez zásahu (`barrier`) |
+| Černokněžník | Mana, vysává 4 % života | stín | Intelekt | jen látka | Kniha kouzel (levá ruka) + hůl, jednoruční meč nebo palcát | Stínový šíp, Vysátí | **Temný pakt**: DoT léčí o 10 % svého poškození (`dotLeech`) |
 | Lovec | Soustředění, má vlka | fyzické | Obratnost | kůže (a látka) | luk, dýka, meč, sekera | Výstřel, Úskok | **Lovec na dálku**: +1 % poškození za 10 bodů vzdálenosti nad 40 (max. +20 %), +5 % pohyb (`rangeBonus`, `ms`) |
 | Druid | Duch, pomalá regenerace života | příroda | Intelekt / Obratnost | kroužky (a lehčí) | hůl, palcát, koule, dýka | Hněv, Omlazení | **Proměnlivost**: v medvědí/vlčí podobě Drápnutí zblízka místo Hněvu, v měsíční 2 střely, proměna léčí 10 % (`shapeshift`, `effSkill` v `js/skills.js`) |
 

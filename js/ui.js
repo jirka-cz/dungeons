@@ -230,7 +230,7 @@ function itemHtml(it, actions) {
     : !usable ? `<div class="broken">${!canWearArmorType(G.char.cls, it.type) ? armorRuleText(G.char.cls, it.type) : 'Nevhodné pro třídu ' + CLASSES[G.char.cls].name}</div>` : '';
   return `<div class="item ${broken ? 'is-broken' : ''}" style="border-color:${r.color}">
     <div class="item-head"><b style="color:${r.color}">${it.name}</b><span class="muted small">${r.name} · ${kindLabel(it)} · úr. ${it.ilvl}</span>${(e => e ? `<span class="ench-line" style="color:${ENCHANTS[e].color}"><span class="ench inl" style="--e:${ENCHANTS[e].color}">${giIcon('ench_' + e, 'bi')}</span>Očarování: ${ENCHANTS[e].name}</span>` : '')(itemEnchant(it))}</div>
-    <div class="item-stats">${lines}${durTxt}${cant}</div>${actions || ''}</div>`;
+    <div class="item-stats">${lines}${it.type === 'orb' ? '<div class="muted small">Útok knihy platí jen s prázdnou pravou rukou.</div>' : ''}${durTxt}${cant}</div>${actions || ''}</div>`;
 }
 
 // ---------- Ikony předmětů (vektorové, styl C1: bílá ikona, dlaždice podle rarity) ----------

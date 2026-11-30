@@ -3,8 +3,8 @@
 // Druh předmětu (item.slot) → typy, základní staty
 // base: [stat, v0, vl (za úroveň), grow (exponenciální růst), cap]
 const ITEM_KINDS = {
-  weapon:  { name: 'Zbraň',      weight: 2,   types: ['sword', 'axe', 'mace', 'dagger', 'greatsword', 'hammer', 'staff', 'bow', 'orb'] },
-  offhand: { name: 'Levá ruka',  weight: 1,   types: ['shield'] },
+  weapon:  { name: 'Zbraň',      weight: 2,   types: ['sword', 'axe', 'mace', 'dagger', 'greatsword', 'hammer', 'staff', 'bow'] },
+  offhand: { name: 'Levá ruka',  weight: 1,   types: ['shield', 'orb'] },
   head:    { name: 'Hlava',      weight: 1,   types: ['helm', 'coif', 'cap', 'hood', 'circlet'], base: [['hp', 14, 0, true]] },
   chest:   { name: 'Hrudník',    weight: 1,   types: ['plate', 'mail', 'vest', 'robe'], base: [['def', 1, 0.25]] },
   gloves:  { name: 'Rukavice',   weight: 1,   types: ['gauntlets', 'chaingloves', 'leathergloves', 'gloves'], base: [['atk', 1.5, 0, true]] },
@@ -27,7 +27,7 @@ const ITEM_TYPES = {
   staff:      { noun: 'Hůl:f',              icon: 'staff',      hand: 2 },
   bow:        { noun: 'Luk:m',              icon: 'bow',        hand: 2 },
   shield:     { noun: 'Štít:m',             icon: 'shield', base: [['block', 0.05, 0.0005, false, 0.2], ['def', 1, 0.15]] },
-  orb:        { noun: 'Kniha kouzel:f',     icon: 'orb',        hand: 1, base: [['skillPct', 0.06, 0.002, false, 0.4]] },   // v1.20.3: jednoruční zbraň mága a černokněžníka, smí v obou rukách (dvě knihy) (útok jako hůl + síla dovedností)
+  orb:        { noun: 'Kniha kouzel:f',     icon: 'orb',        base: [['atk', 5.7, 0, true], ['skillPct', 0.06, 0.002, false, 0.4]] },   // v1.20.5: jen levá ruka, jediná „zbraň“ mága a černokněžníka (útok jako hůl + síla dovedností); pravá ruka zůstává prázdná (útok jako hůl + síla dovedností)
   // Zbroj má 4 materiály (v1.19, jako WoW): látka < kůže < kroužky < plát. Třída nosí svůj materiál a všechny lehčí.
   helm:       { noun: 'Helma:f',               icon: 'helm',   armor: 'plate' },
   coif:       { noun: 'Kroužková kukla:f',     icon: 'helm',   armor: 'mail' },
@@ -96,6 +96,7 @@ const TITAN_GRIP_TYPES = ['greatsword', 'hammer'];   // dvě obouruční zbraně
 // Smí být tahle kombinace v rukou? tg = má Titánský stisk (talent nebo trpaslík)
 function handsOk(main, off, tg) {
   if (!main || !off) return true;
+  if (off.type === 'orb' && main.type === 'staff') return true;   // výjimka: hůl jde držet spolu s Knihou kouzel
   const m2 = itemHand(main) === 2, o2 = off.slot === 'weapon' && itemHand(off) === 2;
   if (!m2 && !o2) return true;
   if (!tg) return false;
@@ -225,13 +226,13 @@ const LEGENDARIES = [
   { id: 'stoneskin',   cls: ['warrior', 'druid'],            slot: 'legs',    type: 'pants',   name: 'Nohavice Kamenné kůže',   stats: { dmgRed: 0.08, resAll: 0.05 } },
   { id: 'headsman',    cls: ['warrior', 'hunter'],           slot: 'neck',    type: 'amulet',  name: 'Amulet Popravčího',       stats: { critDmg: 0.25, execPct: 0.5 } },
   // Mág
-  { id: 'eternalfire', cls: ['mage'],                        slot: 'weapon',  type: 'orb',     name: 'Kniha věčného ohně',      stats: { firePct: 0.3, resPen: 0.1 } },
+  { id: 'eternalfire', cls: ['mage'],                        slot: 'offhand', type: 'orb',     name: 'Kniha věčného ohně',      stats: { firePct: 0.3, resPen: 0.1 } },
   { id: 'frostking',   cls: ['mage'],                        slot: 'head',    type: 'circlet', name: 'Koruna Mrazivého krále',  stats: { hpPct: 0.10, slowAura: 0.2, freezeChance: 0.05 } },
-  { id: 'starfall',    cls: ['mage'],                        slot: 'weapon',  type: 'orb',     name: 'Kniha Hvězdného prachu', stats: { arcanePct: 0.25, skillCd: 1 } },
+  { id: 'starfall',    cls: ['mage'],                        slot: 'offhand', type: 'orb',     name: 'Kniha Hvězdného prachu', stats: { arcanePct: 0.25, skillCd: 1 } },
   { id: 'runerobe',    cls: ['mage', 'warlock'],             slot: 'chest',   type: 'robe',    name: 'Róba Tisíce run',         stats: { resAll: 0.05, skillPct: 0.15, castPct: 0.12 } },
   // Černokněžník
   { id: 'void',        cls: ['warlock'],                     slot: 'ring',    type: 'signet',  name: 'Prsten Prázdnoty',        stats: { shadowPct: 0.25, dotPct: 0.25 } },
-  { id: 'soulreaper',  cls: ['warlock'],                     slot: 'weapon',  type: 'orb',     name: 'Kniha Žnece duší',        stats: { shadowPct: 0.2, ls: 0.03, dotDur: 2 } },
+  { id: 'soulreaper',  cls: ['warlock'],                     slot: 'offhand', type: 'orb',     name: 'Kniha Žnece duší',        stats: { shadowPct: 0.2, ls: 0.03, dotDur: 2 } },
   { id: 'shadowwalk',  cls: ['hunter', 'warlock'],           slot: 'cloak',   type: 'cloak',   name: 'Plášť Stínochodce',       stats: { dodge: 0.06, resShadow: 0.08 } },
   // Lovec
   { id: 'windrunner',  cls: ['hunter'],                      slot: 'boots',   type: 'leatherboots', name: 'Boty Větrného běžce',     stats: { spdPct: 0.15, dodge: 0.05 } },
@@ -253,7 +254,7 @@ const SETS = {
   },
   archmage: {
     name: 'Odkaz Arcimága', cls: ['mage'], color: '#6fa8ff', glyph: 'set_archmage',
-    pieces: { weapon: ['Kniha Arcimága', 'orb'], head: ['Kápě Arcimága', 'hood'], chest: ['Róba Arcimága', 'robe'],
+    pieces: { offhand: ['Kniha Arcimága', 'orb'], head: ['Kápě Arcimága', 'hood'], chest: ['Róba Arcimága', 'robe'],
               legs: ['Kalhoty Arcimága', 'pants'], cloak: ['Plášť Arcimága', 'cloak'], ring: ['Prsten Arcimága', 'ring'] },
     bonus: { 1: { skillPct: 0.20 }, 3: { skillCd: 1, critDmg: 0.30 }, 6: { atkPct: 0.30, doubleChance: 0.2, resPen: 0.15 } }
   },
@@ -265,7 +266,7 @@ const SETS = {
   },
   pact: {
     name: 'Pakt Prázdnoty', cls: ['warlock'], color: '#c050ff', glyph: 'set_pact',
-    pieces: { weapon: ['Kniha Paktu', 'orb'], head: ['Kápě Paktu', 'hood'], chest: ['Róba Paktu', 'robe'],
+    pieces: { offhand: ['Kniha Paktu', 'orb'], head: ['Kápě Paktu', 'hood'], chest: ['Róba Paktu', 'robe'],
               gloves: ['Rukavice Paktu', 'gloves'], legs: ['Kalhoty Paktu', 'pants'], ring: ['Pečeť Paktu', 'signet'] },
     bonus: { 1: { shadowPct: 0.15 }, 3: { dotPct: 0.30, resAll: 0.05 }, 6: { atkPct: 0.30, ls: 0.05, petPct: 0.40 } }
   },
@@ -284,13 +285,13 @@ const SETS = {
   },
   m_mage: {
     name: 'Oko věčného plamene', cls: ['mage'], color: '#ff4a1a', glyph: 'set_m_mage', mythic: true,
-    pieces: { weapon: ['Kniha věčného plamene', 'orb'], head: ['Koruna věčného plamene', 'circlet'], chest: ['Róba věčného plamene', 'robe'],
+    pieces: { offhand: ['Kniha věčného plamene', 'orb'], head: ['Koruna věčného plamene', 'circlet'], chest: ['Róba věčného plamene', 'robe'],
               gloves: ['Rukavice věčného plamene', 'gloves'], legs: ['Kalhoty věčného plamene', 'pants'], ring: ['Prsten věčného plamene', 'signet'] },
     bonus: { 1: { skillPct: 0.20, firePct: 0.15 }, 3: { skillCd: 2, castPct: 0.15, critDmg: 0.30 }, 6: { atkPct: 0.50, resPen: 0.20, doubleChance: 0.20 } }
   },
   m_warlock: {
     name: 'Koruna spáleného krále', cls: ['warlock'], color: '#ff4a1a', glyph: 'set_m_warlock', mythic: true,
-    pieces: { weapon: ['Kniha spáleného krále', 'orb'], gloves: ['Rukavice spáleného krále', 'gloves'], head: ['Koruna spáleného krále', 'circlet'],
+    pieces: { offhand: ['Kniha spáleného krále', 'orb'], gloves: ['Rukavice spáleného krále', 'gloves'], head: ['Koruna spáleného krále', 'circlet'],
               chest: ['Róba spáleného krále', 'robe'], legs: ['Kalhoty spáleného krále', 'pants'], neck: ['Amulet spáleného krále', 'amulet'] },
     bonus: { 1: { shadowPct: 0.20, ls: 0.02 }, 3: { dotPct: 0.40, dotDur: 2, resAll: 0.05 }, 6: { atkPct: 0.50, petPct: 0.60, ls: 0.04 } }
   },
@@ -433,7 +434,7 @@ function itemIcon(it) { return ITEM_TYPES[it.type] ? ITEM_TYPES[it.type].icon : 
 function itemHand(it) { return it.slot === 'weapon' && ITEM_TYPES[it.type] ? ITEM_TYPES[it.type].hand : 0; }
 function kindLabel(it) {
   if (it.slot === 'weapon') return itemHand(it) === 2 ? 'Obouruční zbraň' : 'Jednoruční zbraň';
-  if (it.slot === 'offhand') return it.type === 'shield' ? 'Štít' : 'Ohnisko (levá ruka)';
+  if (it.slot === 'offhand') return it.type === 'shield' ? 'Štít' : 'Kniha kouzel (levá ruka)';
   const w = armorWeight(it);
   return ITEM_KINDS[it.slot].name + (w ? ' · ' + ARMOR_WEIGHT[w].name.toLowerCase() : '');
 }
@@ -505,8 +506,8 @@ function capItemRes(it) {
 function resolveFamily(fam, ctx) {
   const wtypes = ITEM_KINDS.weapon.types;
   if (fam === 'weapon') {
-    let t = ctx.kind === 'weapon' ? ctx.type : null;
-    if (!t) { const pool = ctx.cls ? CLASSES[ctx.cls].weapons.filter(x => wtypes.includes(x)) : wtypes; t = pool[Math.floor(Math.random() * pool.length)]; }
+    let t = ctx.kind === 'weapon' || ctx.type === 'orb' ? ctx.type : null;
+    if (!t) { const pool = ctx.cls ? CLASSES[ctx.cls].weapons.filter(x => wtypes.includes(x) || x === 'orb') : wtypes; t = pool[Math.floor(Math.random() * pool.length)]; }
     return t + '_atkPct';
   }
   if (fam === 'skill') {
@@ -583,6 +584,7 @@ function makeItem(ilvl, rarity, uid, forceKind, cls) {
   if (cls) {
     const allowed = CLASSES[cls].weapons;
     if (kind === 'offhand' && !allowed.some(t => ITEM_KINDS.offhand.types.includes(t))) kind = 'weapon';
+    if (kind === 'weapon' && !allowed.some(t => ITEM_KINDS.weapon.types.includes(t))) kind = 'offhand';   // kouzelníci: jen kniha
     if (kind === 'weapon' || kind === 'offhand') {
       const pool = ITEM_KINDS[kind].types.filter(t => allowed.includes(t));
       type = pool[Math.floor(Math.random() * pool.length)];

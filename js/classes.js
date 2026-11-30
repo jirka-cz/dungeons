@@ -19,7 +19,7 @@ const CLASSES = {
   mage: {
     name: 'Mág', hp: 0.92, atk: 1.25, def: -1, spd: 1.0, elem: 'arcane', main: ['int'], armor: 'cloth',
     res: { name: 'Mana', color: '#3a6ae0', max: 100, regen: 3, start: 100 },
-    weapons: ['orb'], starter: 'orb',   // v1.18: kouzelníci drží jen Knihu kouzel (od v1.20.3 jednoruční, v každé ruce jedna), magii sesílají sami
+    weapons: ['orb', 'staff', 'sword', 'mace'], starter: 'orb',   // v1.20.5: kniha v levé ruce, v pravé hůl, jednoruční meč nebo palcát (nebo nic – kniha pak dává útok sama)
     colors: ['#6a4ae0', '#43309a'],
     base: ['missile', 'blink'],
     barrier: 0.15,
@@ -29,7 +29,7 @@ const CLASSES = {
   warlock: {
     name: 'Černokněžník', hp: 1.0, atk: 1.1, def: 0, spd: 1.0, ls: 0.04, elem: 'shadow', main: ['int'], armor: 'cloth',
     res: { name: 'Mana', color: '#7a3ae0', max: 100, regen: 2.8, start: 100 },
-    weapons: ['orb'], starter: 'orb',
+    weapons: ['orb', 'staff', 'sword', 'mace'], starter: 'orb',
     colors: ['#2c3a86', '#11132a'],
     base: ['sbolt', 'drain'],
     dotLeech: 0.04,

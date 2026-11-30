@@ -8,7 +8,7 @@ function newSave() {
     v: SAVE_VERSION,
     chars: [], current: -1,
     gold: 0, stash: [], nextUid: 1,
-    resCap14: true, orbFix118: true, orb1h1203: true, uniqFix1181: true, uniqFix119: true,
+    resCap14: true, orbFix118: true, orb1h1203: true, orbOff1205: true, uniqFix1181: true, uniqFix119: true,
     settings: { autoSell: { gray: false, green: false, purple: false, orange: false, diamond: false }, dmgNumbers: true, sound: true, autoAttack: false, sellFix103: true },
     lastSeen: Date.now()
   };
@@ -43,6 +43,22 @@ function migrateSave(s) {
     out.chars.forEach(ch => { Object.values(ch.equip || {}).forEach(fix); (ch.inv || []).forEach(fix); ((ch.vendor && ch.vendor.stock) || []).forEach(fix); });
     out.orb1h1203 = true;
   }
+  // v1.20.5: kniha jen v levé ruce (jedna) – útok zpět na úroveň hole, kniha z pravé ruky do levé, druhá kniha do batohu
+  if (!s.orbOff1205) {
+    const fix = it => { if (it && it.type === 'orb') { it.slot = 'offhand'; if (it.base && it.base.atk) it.base.atk = Math.max(1, Math.round(it.base.atk * WEAPON_ATK[2] / WEAPON_ATK[1])); } };
+    out.stash.forEach(fix);
+    out.chars.forEach(ch => {
+      ch.equip = ch.equip || {}; ch.inv = ch.inv || [];
+      Object.values(ch.equip).forEach(fix); ch.inv.forEach(fix); ((ch.vendor && ch.vendor.stock) || []).forEach(fix);
+      const m = ch.equip.main;
+      if (m && m.type === 'orb') {
+        delete ch.equip.main;
+        if (!ch.equip.off) ch.equip.off = m;
+        else { ch.inv.push(m); out._notice = (out._notice ? out._notice + ' ' : '') + `Kniha kouzel patří jen do levé ruky (jedna). ${ch.name}: druhá kniha (${m.name}) je v batohu.`; }
+      }
+    });
+    out.orbOff1205 = true;
+  }
   out.chars.forEach(ch => {
     ch.bar = ch.bar || [];
     while (ch.bar.length < 8) ch.bar.push(null);   // v1.15: lišta má 8 pozic (LMB, RMB, 1–6)
@@ -61,11 +77,6 @@ function migrateSave(s) {
     if (!ch.gearRules118 || !ch.gearRules1181 || !ch.gearRules119) {   // 1.18.1 druid jen kroužky, 1.19 materiály zbroje (stejná kontrola znovu)
       const moved = []; let lostWeapon = null;
       Object.values(ch.equip).concat(ch.inv, (ch.vendor && ch.vendor.stock) || []).forEach(it => { syncUniqueType(it); convertOldBook(it); });
-      // kniha nasazená v levé ruce: do pravé, když je volná nebo v ní zůstat nesmí (hůlka, hůl, meč)
-      if (ch.equip.off && ch.equip.off.type === 'orb') {
-        const main = ch.equip.main;
-        if (!main || !canClassUse(main, ch.cls)) { if (main) { lostWeapon = main; ch.inv.push(main); moved.push(main.name); } ch.equip.main = ch.equip.off; delete ch.equip.off; }
-      }
       Object.keys(ch.equip).forEach(sl => {
         if (sl === 'off' && ch.equip.off && ch.equip.main && !handsOk(ch.equip.main, ch.equip.off, false)) { const it = ch.equip.off; delete ch.equip.off; ch.inv.push(it); moved.push(it.name); return; }
         const it = ch.equip[sl];
@@ -76,13 +87,13 @@ function migrateSave(s) {
         moved.push(it.name);
       });
       let given = null;
-      if (lostWeapon && CLASSES[ch.cls].weapons.length === 1 && !ch.equip.main) {
+      if (lostWeapon && CLASSES[ch.cls].weapons.length === 1 && !ch.equip.off) {
         const rar = ['gray', 'green', 'purple'].includes(lostWeapon.rarity) ? lostWeapon.rarity : 'purple';
-        given = ch.equip.main = makeItem(lostWeapon.ilvl, rar, out.nextUid++, 'weapon', ch.cls);
+        given = ch.equip.off = makeItem(lostWeapon.ilvl, rar, out.nextUid++, 'offhand', ch.cls);
       }
       ch.gearRules118 = ch.gearRules1181 = ch.gearRules119 = true;
       if (moved.length) {
-        if (!out._gear118) { out._gear118 = true; out._notice = (out._notice ? out._notice + ' ' : '') + 'Nová pravidla výbavy: zbroj je látková, kožená, kroužková a plátová. Mág a černokněžník nosí jen látku, lovec kůži, druid kroužky, válečník plát (každý i lehčí materiály). Mág a černokněžník drží jen Knihu kouzel.'; }
+        if (!out._gear118) { out._gear118 = true; out._notice = (out._notice ? out._notice + ' ' : '') + 'Nová pravidla výbavy: zbroj je látková, kožená, kroužková a plátová. Mág a černokněžník nosí jen látku, lovec kůži, druid kroužky, válečník plát (každý i lehčí materiály). Mág a černokněžník nosí Knihu kouzel v levé ruce, v pravé hůl, jednoruční meč nebo palcát.'; }
         out._notice += ` ${ch.name}: do batohu přesunuto ${moved.join(', ')}.` + (given ? ` Náhradou dostává ${given.name}.` : '');
       }
     }
@@ -121,17 +132,19 @@ function syncUniqueType(it) {
   if (!it || (!it.leg && !it.set)) return;
   let type = null;
   if (it.leg) { const d = LEGENDARIES.find(l => l.id === it.leg); if (d) type = d.type; }
-  else if (SETS[it.set]) { const p = SETS[it.set].pieces[it.slot] || (it.type === 'orb' && SETS[it.set].pieces.weapon); if (p) type = p[1]; }
-  if (!type || type === it.type) return;
-  const kind = ITEM_KINDS.weapon.types.includes(type) ? 'weapon' : it.slot === 'offhand' ? 'weapon' : it.slot;
+  let kind = it.slot;
+  if (it.leg) { const d = LEGENDARIES.find(l => l.id === it.leg); if (d) kind = d.slot; }
+  else if (SETS[it.set]) { const P = SETS[it.set].pieces; const k = P[it.slot] ? it.slot : (it.type === 'orb' || it.slot === 'weapon' || it.slot === 'offhand') && P.offhand ? 'offhand' : (it.slot === 'offhand' && P.weapon ? 'weapon' : null); if (k) { kind = k; type = P[k][1]; } }
+  if (!type || (type === it.type && kind === it.slot)) return;
+  if (type === it.type) { it.slot = kind; return; }
   const keep = {}; Object.keys(ATTRS).forEach(k => { if (it.base && it.base[k]) keep[k] = it.base[k]; });
   it.type = type; it.slot = kind;
   it.base = Object.assign(rollBase(baseDefsFor(kind, type), it.ilvl || 1, (RARITIES[it.rarity] || RARITIES.gray).mult), keep);
 }
 function convertOldBook(it) {
-  if (!it || it.type !== 'orb' || it.slot !== 'offhand') return;
-  it.slot = 'weapon';
-  it.base = Object.assign(rollBase([['atk', WEAPON_ATK[1], 0, true]], it.ilvl || 1, (RARITIES[it.rarity] || RARITIES.gray).mult), it.base);
+  if (!it || it.type !== 'orb' || (it.base && it.base.atk)) return;
+  it.slot = 'offhand';   // v1.20.5: kniha patří do levé ruky
+  it.base = Object.assign(rollBase([['atk', WEAPON_ATK[2], 0, true]], it.ilvl || 1, (RARITIES[it.rarity] || RARITIES.gray).mult), it.base);
 }
 
 function loadSave() {

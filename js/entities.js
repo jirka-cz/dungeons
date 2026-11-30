@@ -44,6 +44,7 @@ function gatherMods(ch) {
     const it = ch.equip[s];
     if (!it) return;
     const st = itemStats(it);
+    if (s === 'off' && it.type === 'orb' && ch.equip.main) delete st.atk;   // kniha dává útok jen bez zbraně v pravé ruce (druid se zbraní má z knihy jen sílu dovedností)
     if (s === 'off' && it.slot === 'weapon' && st.atk) st.atk *= Math.min(1, (itemHand(it) === 2 ? OFFHAND_2H_MULT : OFFHAND_WEAPON_MULT) + m.offhand);
     addStats(m, st);
   });

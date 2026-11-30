@@ -2,7 +2,7 @@ import pathlib, os, asyncio, json
 from playwright.async_api import async_playwright
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 GAME = (ROOT / 'index.html').as_uri()
-# v1.18: těžká zbroj jen válečník a druid, mág a černokněžník drží jen Knihu kouzel (obouruční), hůlka vyřazena.
+# Pravidla výbavy: materiály zbroje (v1.19), hůlka vyřazena (v1.18), kniha jen v levé ruce + hůl/meč/palcát v pravé (v1.20.5).
 JS = r"""(() => { const r = {};
   const mk = (kind, type, rar, ilvl) => { const it = makeItem(ilvl || 30, rar || 'purple', G.save.nextUid++, kind, null); it.type = type; it.slot = kind;
     it.base = rollBase(baseDefsFor(kind, type), it.ilvl, RARITIES[it.rarity].mult); return it; };
@@ -33,23 +33,26 @@ JS = r"""(() => { const r = {};
   r.use = { magePlate: canClassUse(mk('chest', 'plate'), 'mage'), hunterMail: canClassUse(mk('chest', 'mail'), 'hunter'),
     druidPlate: canClassUse(mk('chest', 'plate'), 'druid'), warriorPlate: canClassUse(mk('chest', 'plate'), 'warrior'),
     mageRobe: canClassUse(mk('chest', 'robe'), 'mage'), mageStaff: canClassUse(mk('weapon', 'staff'), 'mage'),
-    mageSword: canClassUse(mk('weapon', 'sword'), 'mage'), mageOrb: canClassUse(mk('weapon', 'orb'), 'mage'),
+    mageSword: canClassUse(mk('weapon', 'sword'), 'mage'), mageOrb: canClassUse(mk('offhand', 'orb'), 'mage'), mageMace: canClassUse(mk('weapon', 'mace'), 'mage'),
+    mageDagger: canClassUse(mk('weapon', 'dagger'), 'mage'), warlockAxe: canClassUse(mk('weapon', 'axe'), 'warlock'), mageShield: canClassUse(mk('offhand', 'shield'), 'mage'),
     druidMail: canClassUse(mk('chest', 'mail'), 'druid'), druidHelm: canClassUse(mk('head', 'helm'), 'druid'), druidHood: canClassUse(mk('head', 'hood'), 'druid'),
     mageVest: canClassUse(mk('chest', 'vest'), 'mage'), hunterVest: canClassUse(mk('chest', 'vest'), 'hunter'), hunterCoif: canClassUse(mk('head', 'coif'), 'hunter'), druidCoif: canClassUse(mk('head', 'coif'), 'druid') };
   let dBad = 0; for (let i = 0; i < 3000; i++) { const it = makeItem(30, 'purple', i, null, 'druid'); if (!canClassUse(it, 'druid')) dBad++; } r.druidBadDrops = dBad;
-  // kořist: žádná hůlka, mág nedostane těžkou zbroj ani jinou zbraň než knihu
-  let wand = 0, heavy = 0, nonBook = 0;
-  for (let i = 0; i < 3000; i++) { const it = makeItem(30, 'purple', i, null, 'mage'); if (it.type === 'wand') wand++; if (armorWeight(it) === 'heavy') heavy++; if (it.slot === 'weapon' && it.type !== 'orb') nonBook++; }
-  r.drops = { wand, heavy, nonBook };
-  // nová postava mága začíná s knihou v pravé ruce
-  const nc = newChar('N', 'elf', 'mage', G.save); r.starter = nc.equip.main.type + ':' + nc.equip.main.slot + ':' + itemHand(nc.equip.main);
-  // v1.20.3: kniha je jednoruční – dvě knihy naráz, staré knihy přepočítaný útok (5.7 → 3, 11 → 6)
-  const b1 = makeItem(10, 'green', G.save.nextUid++, 'weapon', 'mage'), b2 = makeItem(10, 'green', G.save.nextUid++, 'weapon', 'mage');
-  r.twoBooks = handsOk(b1, b2, false);
-  const old = JSON.parse(JSON.stringify(G.save)); delete old.orb1h1203;
+  // kořist: žádná hůlka, nic, co mág nesmí; knihy jen do levé ruky
+  let wand = 0, bad = 0, bookMain = 0;
+  for (let i = 0; i < 3000; i++) { const it = makeItem(30, 'purple', i, null, 'mage'); if (it.type === 'wand') wand++; if (!canClassUse(it, 'mage')) bad++; if (it.type === 'orb' && it.slot !== 'offhand') bookMain++; }
+  r.drops = { wand, bad, bookMain };
+  // nová postava mága začíná s knihou v levé ruce, pravá prázdná
+  const nc = newChar('N', 'elf', 'mage', G.save); r.starter = (nc.equip.off ? nc.equip.off.type + ':' + nc.equip.off.slot : '-') + ':' + (nc.equip.main ? 'main' : 'nomain') + ':' + (nc.equip.off && nc.equip.off.base.atk > 0);
+  // ruce: hůl + kniha smí, obouruční meč + kniha ne; kniha bez zbraně dává útok, se zbraní ne
+  const book = makeItem(10, 'green', G.save.nextUid++, 'offhand', 'mage'), staff = mk('weapon', 'staff'), gs = mk('weapon', 'greatsword');
+  r.hands = [handsOk(staff, book, false), handsOk(gs, book, false)];
+  G.save.chars.push(nc); G.save.current = G.save.chars.length - 1; playChar(); const a0 = heroStats().atk; G.char.equip.main = mk('weapon', 'sword', 'gray', 1); invalidate(); const a1 = heroStats().atk; r.bookAtkOnlyAlone = [Math.round(a0), Math.round(a1)];
+  // v1.20.5: stará uložení z 1.20.3 – kniha z pravé ruky do levé, útok zpět ×1,9 (3 → 6, 6 → 11); druhá kniha do batohu
+  const old = JSON.parse(JSON.stringify(G.save)); delete old.orbOff1205;
   const ob = n => ({ uid: G.save.nextUid++, rarity: 'green', ilvl: 5, slot: 'weapon', type: 'orb', base: { atk: n, skillPct: 0.07 }, affixes: {}, name: 'Kniha' });
-  old.stash = [ob(6)]; const oc = newChar('O', 'human', 'mage', G.save); oc.equip = { main: ob(11) }; old.chars = [oc];
-  const ms = migrateSave(old); r.oldBookAtk = [ms.stash[0].base.atk, ms.chars[0].equip.main.base.atk];
+  old.stash = [ob(3)]; const oc = newChar('O', 'human', 'mage', G.save); oc.equip = { main: ob(6), off: ob(3) }; oc.inv = []; old.chars = [oc];
+  const ms = migrateSave(old); r.oldBook = [ms.stash[0].base.atk, ms.chars[0].equip.off.base.atk, !ms.chars[0].equip.main, ms.chars[0].inv.length, ms.chars[0].equip.off.slot];
   return r; })()"""
 async def main():
     async with async_playwright() as p:
@@ -58,13 +61,15 @@ async def main():
         await pg.goto(GAME); await pg.wait_for_timeout(300)
         r = await pg.evaluate(JS); print(json.dumps(r, ensure_ascii=False, indent=1))
         u = r['use']
-        ok = (r['mage'].get('main', '').startswith('orb:weapon:') and 'off' not in r['mage'] and 'chest' not in r['mage'] and 'boots' not in r['mage']
+        ok = ('main' not in r['mage'] and r['mage'].get('off', '').startswith('orb:offhand:') and r['mage']['off'] != 'orb:offhand:0' and 'chest' not in r['mage'] and 'boots' not in r['mage']
               and 'gloves' in r['mage'] and set(['wand', 'plate', 'boots']) <= set(r['mageInv'])
-              and r['warlock'].get('main', '').startswith('orb:purple') and 'head' not in r['warlock'] and 'chest' not in r['warlock'] and 'legs' in r['warlock'] and set(['staff', 'helm', 'vest']) <= set(r['warlockInv'])
-              and r['warrior'] == ['chest'] and r['stash'][0].startswith('weapon:') and r['stash'][0] != 'weapon:0' and 'Nová pravidla' in r['notice']
+              and r['warlock'].get('main', '') == 'staff:purple' and 'head' not in r['warlock'] and 'chest' not in r['warlock'] and 'legs' in r['warlock'] and set(['helm', 'vest']) <= set(r['warlockInv'])
+              and r['warrior'] == ['chest'] and r['stash'][0].startswith('offhand:') and r['stash'][0] != 'offhand:0' and 'Nová pravidla' in r['notice']
               and r['druid'].get('chest') == 'mail:50' and 'head' not in r['druid'] and 'legs' in r['druid'] and 'helm' in r['druidInv'] and r['druid2'] == ['chest']
               and u['druidMail'] and not u['druidHelm'] and not u['mageVest'] and u['hunterVest'] and not u['hunterCoif'] and u['druidCoif'] and u['druidHood'] and r['druidBadDrops'] == 0
-              and not u['magePlate'] and not u['hunterMail'] and not u['druidPlate'] and u['warriorPlate'] and u['mageRobe'] and not u['mageStaff'] and not u['mageSword'] and u['mageOrb']
-              and r['drops'] == {'wand': 0, 'heavy': 0, 'nonBook': 0} and r['starter'] == 'orb:weapon:1' and r['twoBooks'] and r['oldBookAtk'] == [3, 6])
+              and not u['magePlate'] and not u['hunterMail'] and not u['druidPlate'] and u['warriorPlate'] and u['mageRobe'] and u['mageStaff'] and u['mageSword'] and u['mageOrb'] and u['mageMace']
+              and not u['mageDagger'] and not u['warlockAxe'] and not u['mageShield']
+              and r['drops'] == {'wand': 0, 'bad': 0, 'bookMain': 0} and r['starter'] == 'orb:offhand:nomain:true' and r['hands'] == [True, False]
+              and r['oldBook'] == [6, 6, True, 1, 'offhand'])
         print('ok', ok, 'errors', errs[:5]); await b.close()
 asyncio.run(main())
