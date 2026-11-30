@@ -71,6 +71,7 @@ Každé větší téma má vlastní dokument a vlastní chat (viz `docs/CHATY.md
 
 ## Rozhodnutí, která platí (neměnit bez dotazu)
 - **Bez stropu úrovně** (endless). Vyšší úrovně jdou pomaleji, nad úrovní 60 je talentový bod jen za každé 3 úrovně.
+- **Žádné body vlastností za úroveň** (rozhodnuto 30. 11. 2026). Vlastnosti (síla, obratnost, intelekt, výdrž, moudrost) dávají jen předměty; úroveň dává talentový bod a +1 % útoku a života. Ruční ani automatické body nepřidávat.
 - **Klíčová pasivka** (zlatý uzel): nejvýš jedna v každém stromu, ne jedna celkem.
 - **Portréty postav zůstávají pixelové.** Malované portréty byly zkoušené a zamítnuté.
 - **Ikony** jen z game-icons.net (CC BY 3.0, uvést autory). Žádné emoji jako ikony dovedností.

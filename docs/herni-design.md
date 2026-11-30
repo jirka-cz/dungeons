@@ -100,6 +100,8 @@ Změřeno (`python3 tests/balance.py ratio`): hrdina s výbavou ze svého podzem
 - Po změně čísel: `node tools/talent-audit.js` (všechny hodnoty podle klíče), pak `python3 tests/balance.py table` a `bot` (podzemí 5, 40, 120, 250).
 - Nepřátel přibývá +3 % za úroveň jen do podzemí 100 (`RIFT.densityMax`) – dál by se skupiny slily v jeden dav a bez velkého léčení by se nedalo přežít.
 
+- Body vlastností za úroveň: zvažované (Diablo 2 a Grim Dawn ruční body, Diablo 3 automaticky), **Jirka rozhodl nepřidávat** – viz Rozhodnutí v `PROJEKT.md`.
+
 ## 5. Čeho se vyvarovat (chyby, které už jednou nastaly)
 - Rasa měnila jen rychlost útoku, ne pohyb → „pomalý trpaslík“ nebyl cítit. Pohyb je `ms`.
 - Všechny klíčové pasivky byly „+60 % něčeho“ → hraní se nelišilo.
