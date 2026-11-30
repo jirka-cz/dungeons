@@ -32,11 +32,14 @@
   - každé má nahoře křížek ✕.
   - Okna objektů ve městě (Obchod, Kovář, Truhla, obelisk) se otevřou přiblížením a zavřou odchodem (držený pohyb pokračuje i s otevřeným oknem) – podrobně `docs/mesto.md`.
 - **Nastavení:**
+  - nahoře verze hry a jestli je nejnovější (od 1.20.0; stáhne `js/data.js` z webu bez mezipaměti a porovná `GAME_VERSION`; novější → „Obnovit hru“);
   - zvuk;
   - automatický útok;
   - automatická celá obrazovka;
   - čísla poškození;
-  - automatický prodej po raritách.
+  - automatický prodej po raritách;
+  - přenos postav;
+  - **záznam chyb** (od 1.20.0): počet a čas poslední chyby, pole s textem záznamu, Zkopírovat záznam, Smazat.
 
 ## Celá obrazovka
 - Tlačítko ⛶ v menu a v HUD, klávesa F. Na dotykových zařízeních se zapne automaticky po „Hrát“ (dá se vypnout v Nastavení).

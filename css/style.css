@@ -486,3 +486,8 @@ body.touch-ui #party { top: auto; bottom: 46%; width: 120px; }
 
 .net-log { margin-top: 10px; } .net-log ul { list-style: none; padding: 0; margin: 6px 0 0; font-size: 11px; color: var(--muted); max-height: 160px; overflow: auto; }
 .net-log li span { color: var(--text); opacity: 0.7; margin-right: 4px; font-variant-numeric: tabular-nums; }
+
+/* Nastavení: verze a záznam chyb */
+.ver-box { padding: 8px 10px; margin-bottom: 10px; border: 1px solid var(--border); border-radius: 6px; background: rgba(255,255,255,0.03); }
+.ver-box button { padding: 3px 8px; margin-left: 4px; }
+.err-log { width: 100%; box-sizing: border-box; height: 140px; font: 11px/1.35 ui-monospace, monospace; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 6px; resize: vertical; }

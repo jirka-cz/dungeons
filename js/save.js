@@ -140,7 +140,7 @@ function loadSave() {
 
 function writeSave(s) {
   try { s.lastSeen = Date.now(); localStorage.setItem(SAVE_KEY, JSON.stringify(s)); return true; }
-  catch (e) { console.warn('Uložení selhalo', e); return false; }
+  catch (e) { console.warn('Uložení selhalo', e); if (typeof errLogAdd === 'function') errLogAdd('Uložení selhalo: ' + (e && e.message), e); return false; }
 }
 
 function exportSave(s) { return 'WD5:' + btoa(unescape(encodeURIComponent(JSON.stringify(s)))); }

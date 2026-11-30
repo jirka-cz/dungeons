@@ -860,6 +860,7 @@ function showSettings() {
   const sellBoxes = RARITY_ORDER.map(r => `<label class="check"><input type="checkbox" ${s.autoSell[r] ? 'checked' : ''}
     onchange="G.save.settings.autoSell['${r}']=this.checked;persist()"> <span style="color:${RARITIES[r].color}">${RARITIES[r].name}</span></label>`).join('');
   showModal(`<h2>Nastavení</h2>
+    <div class="ver-box">Verze hry <b>${GAME_VERSION}</b> <span id="ver-check" class="small muted">ověřuji…</span></div>
     <label class="check"><input type="checkbox" ${s.sound !== false ? 'checked' : ''} onchange="G.save.settings.sound=this.checked;persist()"> Zvuky</label>
     <label class="check"><input type="checkbox" ${s.autoFullscreen !== false ? 'checked' : ''} onchange="G.save.settings.autoFullscreen=this.checked;persist()"> Na mobilu spouštět hru přes celou obrazovku</label>
     <p class="muted small" style="margin:-4px 0 8px">Celou obrazovku přepneš kdykoli tlačítkem ⛶ (na počítači klávesou F). Když ji prohlížeč nepovolí, přidej si hru na plochu telefonu.</p>
@@ -869,8 +870,29 @@ function showSettings() {
     <h3>Uložení</h3>
     <p class="muted small">Hra se ukládá automaticky do tohoto prohlížeče. Na jiné zařízení (třeba do mobilu) přeneseš postavy krátkým kódem.</p>
     <button onclick="showTransfer()">⇄ Přenos postav</button>
-    <div class="actions"><button onclick="closeMenu()">Zavřít</button></div>
-    <p class="muted small">Verze ${GAME_VERSION}</p>`);
+    <h3>Záznam chyb</h3>
+    <p class="muted small">${ErrLog.length ? `Hra zaznamenala ${ErrLog.length} ${ErrLog.length === 1 ? 'chybu' : ErrLog.length < 5 ? 'chyby' : 'chyb'} (poslední ${ErrLog[0].t}). Zkopíruj záznam a vlož ho do chatu s Claudem.` : 'Zatím žádné chyby. Když se ve hře něco pokazí, objeví se tady.'}</p>
+    ${ErrLog.length ? `<textarea id="err-log" class="err-log" readonly>${errLogText().replace(/&/g, '&amp;').replace(/</g, '&lt;')}</textarea>
+    <div class="actions"><button class="primary" onclick="copyErrLog()">Zkopírovat záznam</button><button onclick="errLogClear();showSettings()">Smazat</button></div>` : ''}
+    <div class="actions"><button onclick="closeMenu()">Zavřít</button></div>`);
+  checkLatestVersion();
+}
+function copyErrLog() {
+  const t = errLogText(), el = $('err-log');
+  const manual = () => { if (el) { el.focus(); el.select(); } toast('Označ text v poli a zkopíruj ho'); };
+  if (navigator.clipboard) navigator.clipboard.writeText(t).then(() => toast('Záznam chyb zkopírován'), manual); else manual();
+}
+// Je to nejnovější verze? Porovná se s verzí na webu (GitHub Pages).
+function checkLatestVersion() {
+  const el = $('ver-check');
+  if (!el) return;
+  if (location.protocol === 'file:') { el.textContent = ''; return; }
+  fetch('js/data.js?v=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : Promise.reject()).then(t => {
+    const m = t.match(/GAME_VERSION = '([^']+)'/), el2 = $('ver-check');
+    if (!m || !el2) return;
+    if (verNum(m[1]) > verNum(GAME_VERSION)) el2.innerHTML = `<span class="gap-bad">Je venku novější verze ${m[1]}.</span> <button onclick="location.reload()">Obnovit hru</button>`;
+    else el2.innerHTML = '<span class="gap-ok">✓ nejnovější</span>';
+  }).catch(() => { const el2 = $('ver-check'); if (el2) el2.textContent = '(bez internetu nejde ověřit, jestli je nejnovější)'; });
 }
 function doExport() {
   persist();

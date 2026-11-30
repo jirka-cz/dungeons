@@ -922,14 +922,17 @@ let lastT = 0;
 function frame(now) {
   const dt = Math.min(0.05, (now - (lastT || now)) / 1000);
   lastT = now;
-  if ((G.scene === 'rift' || G.scene === 'town') && G.hero) {
-    // ve hře více hráčů se nezastavuje ani s otevřeným oknem; ve městě ani s oknem objektu (odchodem se zavře)
-    if (!modalOpen() || netLive() || npcWinShown()) update(dt);
-    netTick(dt);
-    render();
-    G.uiT -= dt;
-    if (G.uiT <= 0) { G.uiT = 0.08; updateHud(); drawMinimap(); }
-  }
+  // chyba v jednom snímku se zapíše do záznamu chyb a hra běží dál (dřív by úplně zamrzla)
+  try {
+    if ((G.scene === 'rift' || G.scene === 'town') && G.hero) {
+      // ve hře více hráčů se nezastavuje ani s otevřeným oknem; ve městě ani s oknem objektu (odchodem se zavře)
+      if (!modalOpen() || netLive() || npcWinShown()) update(dt);
+      netTick(dt);
+      render();
+      G.uiT -= dt;
+      if (G.uiT <= 0) { G.uiT = 0.08; updateHud(); drawMinimap(); }
+    }
+  } catch (e) { errLogAdd(e && e.message, e); }
   requestAnimationFrame(frame);
 }
 

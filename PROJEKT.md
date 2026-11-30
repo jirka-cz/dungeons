@@ -7,7 +7,7 @@ Tohle je hlavní vstupní bod pro každý nový chat s Claudem. Popisuje, co hra
 - Hraje se na počítači i na mobilu (na výšku i na šířku).
 - Zdarma pro kamarády. Každý má vlastní uložené postavy v prohlížeči (localStorage) a může je přenést na jiné zařízení krátkým kódem (přímé spojení přes PeerJS) nebo záložním dlouhým kódem.
 - Autor (Jirka) neprogramuje. Všechno vzniká přes zadání v češtině, Claude píše kód, testuje ho a vysvětluje změny srozumitelně.
-- Aktuální verze: **1.19.4** (konstanta `GAME_VERSION` v `js/data.js`).
+- Aktuální verze: **1.20.0** (konstanta `GAME_VERSION` v `js/data.js`).
 
 ## Kde hra běží
 | Co | Kde |
@@ -40,10 +40,11 @@ Každé větší téma má vlastní dokument a vlastní chat (viz `docs/CHATY.md
 ## Struktura kódu
 Čisté HTML + JavaScript + CSS, bez knihoven a bez sestavování. Výjimka (schválená): pro hru více hráčů se použije knihovna PeerJS na spojení přes kód místnosti. Skripty jsou globální (bez modulů) a načítají se v tomto pořadí (`index.html`):
 
-`data → classes → talents → icons → items → sprites → world → fx → sfx → save → entities → skills → rift → bosses → inventory → ui → hud → lib/peerjs.min → net → engine`
+`errlog → data → classes → talents → icons → items → sprites → world → fx → sfx → save → entities → skills → rift → bosses → inventory → ui → hud → lib/peerjs.min → net → engine`
 
 | Soubor | Role |
 |---|---|
+| `js/errlog.js` | záznam chyb (posledních 20, klíč `wd_errlog`), načítá se jako první |
 | `js/data.js` | verze, rasy, povolené kombinace rasa/třída, nepřátelé, témata, elitní afixy, bossové, škálování (křivky, doporučená úroveň, rozdíl úrovní, XP), svatyně |
 | `js/classes.js` | třídy, zdroje (zuřivost, mana…), základní dovednosti, mazlíčci, přebíjení |
 | `js/talents.js` | další dovednosti, rasové dovednosti, talentové stromy tříd a ras, výpočet bodů a platnosti |
