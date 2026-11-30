@@ -209,6 +209,11 @@ body.touch-ui .hud-btns button { min-width: 38px; min-height: 34px; }
 .item-stats .main-attr { color: var(--gold); }
 .item-stats .cls-only { color: #c8b6ff; font-size: 12px; margin-top: 3px; } .item-stats .cls-only.broken { color: #ff5050; }
 .xpline { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+.xpbox { margin: 4px 0 8px; }
+.xpbox-top { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; margin-bottom: 4px; }
+.xpbox-bar { height: 10px; background: rgba(0,0,0,0.6); border: 1px solid #4a3a2a; border-radius: 5px; overflow: hidden; }
+.xpbox-bar > div { height: 100%; background: linear-gradient(90deg, #a07a20, #ffd060); box-shadow: 0 0 6px rgba(255,208,96,0.5); }
+.xpbox-bot { margin-top: 3px; }
 .srows h4 { font-size: 12px; color: var(--gold); margin: 10px 0 2px; font-weight: 600; }
 .srow { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; padding: 3px 0; border-bottom: 1px solid rgba(58,49,80,0.5); }
 .small-btn { padding: 3px 10px; font-size: 13px; margin-top: 6px; }

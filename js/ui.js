@@ -300,6 +300,14 @@ function effectsHtml(st) {
   ].concat(G.hero ? heroEffects(G.hero, st) : []);
   return `<div class="effects"><h4>Efekty</h4>${rows.map(e => `<div class="eff ${e.bad ? 'bad' : ''}">${e.icon}<div><b>${e.name}</b><br><span class="muted">${e.desc}</span></div><span class="t">${e.time || ''}</span></div>`).join('')}</div>`;
 }
+// Pruh zkušeností (okno postavy a talentů): kolik XP mám a kolik chybí do další úrovně
+function xpBarHtml(ch) {
+  const need = xpToNext(ch.level), pct = Math.min(100, ch.xp / need * 100);
+  return `<div class="xpbox" data-tip="Zkušenosti do další úrovně. Za každou úroveň dostaneš talentový bod.">
+    <div class="xpbox-top"><span>Úroveň <b>${ch.level}</b></span><span><b>${fmt(ch.xp)}</b> / ${fmt(need)} XP · ${Math.floor(pct)} %</span></div>
+    <div class="xpbox-bar"><div style="width:${pct}%"></div></div>
+    <div class="xpbox-bot muted small">do úrovně ${ch.level + 1} chybí <b>${fmt(Math.max(0, need - ch.xp))}</b> XP</div></div>`;
+}
 function charStatsHtml(st) {
   const ch = G.char, need = xpToNext(ch.level);
   const main = `<div class="big3">
@@ -311,7 +319,8 @@ function charStatsHtml(st) {
       const tip = `${ATTRS[k].name}: ${ATTRS[k].desc}` + (isMain ? ` Tvůj hlavní atribut: +${Math.round(st.mainVal)} % útoku.` : '');
       return `<div class="${isMain ? 'main' : ''}" data-tip="${tip}"><span>${ATTRS[k].name}${isMain ? ' ★' : ''}</span><b>${v}</b></div>`;
     }).join('')}</div>
-    <div class="xpline">Úroveň <b>${ch.level}</b> · ${fmt(ch.xp)} / ${fmt(need)} XP · nejvyšší podzemí <b>${ch.maxRift}</b></div>
+    ${xpBarHtml(ch)}
+    <div class="xpline">Nejvyšší podzemí <b>${ch.maxRift}</b></div>
     <div class="traits small"><span data-tip="${RACES[ch.race].desc}">${RACES[ch.race].name}: <b>${RACES[ch.race].trait}</b></span> · <span data-tip="${CLASSES[ch.cls].trait.desc}">${CLASSES[ch.cls].name}: <b>${CLASSES[ch.cls].trait.name}</b></span></div>`;
   const C = CLASSES[ch.cls], caster = isCasterClass(ch.cls);
   const regenTxt = st.resRegen > 0 ? `+${st.resRegen.toFixed(1).replace('.', ',')} / s` : `útoky +${P(st.genMul - 1)}`;
@@ -783,6 +792,7 @@ function showTalents() {
   showModal(`<h2>Talenty – ${c.name}</h2>
     <div class="tal-layout">
       <div class="tal-side">
+    ${xpBarHtml(ch)}
     <div class="talent-top"><span>Volné body: <b class="${free > 0 ? 'gold' : ''}">${free}</b> <span class="muted small">· rozděleno ${talentsSpent(dch)} z ${talentPointsTotal(ch.level)}</span></span>
       <span class="muted small">Klikni na uzel a přidej bod tlačítkem +</span></div>
     <div class="skills-box">

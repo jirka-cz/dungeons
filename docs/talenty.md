@@ -66,6 +66,7 @@ Klíčové pasivky specializací:
 - Lovec: *Palba za běhu* (nová dovednost `strafe` místo Rychlé palby), *Zesílený Úskok* (`vaultTrap` – past), *Průstřelná palba* (`strafePierce`).
 
 ### Okno talentů (klávesa K)
+- Nahoře v bočním panelu pruh zkušeností (úroveň, XP do další úrovně – každá úroveň = talentový bod).
 - Klik na uzel ukáže stručný detail a vedle uzlu tlačítka **+** a **−**.
 - Body se nejdřív jen „rozpracují“. Tlačítko **Potvrdit vybrané talenty** je uloží, **Zrušit** je zahodí.
 - Nepotvrzené body jde odebrat kdekoli. Potvrzené jen ve městě (reset talentů).
