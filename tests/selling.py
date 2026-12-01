@@ -2,12 +2,12 @@ import pathlib, asyncio, json
 from playwright.async_api import async_playwright
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 GAME = (ROOT / 'index.html').as_uri()
-# v1.20.7: prodej jen u obchodníka, výkup = polovina nákupní ceny, tlačítka hromadného prodeje podle rarit v batohu
+# v1.20.7: prodej jen u obchodníka, výkup = čtvrtina nákupní ceny (v1.20.8), tlačítka hromadného prodeje podle rarit v batohu
 JS = r"""(async () => { const r = {}, wait = ms => new Promise(f => setTimeout(f, ms));
   const ch = newChar('P', 'human', 'mage', G.save); G.save.chars.push(ch); G.save.current = G.save.chars.length - 1; playChar();
   const add = rar => { const it = makeItem(20, rar, G.save.nextUid++, 'ring', 'mage'); G.char.inv.push(it); return it; };
   const g = add('gray'), gr = add('green'), p1 = add('purple'), p2 = add('purple');
-  r.half = ['green', 'purple', 'orange', 'diamond'].every(k => { const it = makeItem(20, k, 1, 'ring', 'mage'); return Math.abs(sellValue(it) - buyPrice(it) / 2) <= 1; });
+  r.half = ['green', 'purple', 'orange', 'diamond'].every(k => { const it = makeItem(20, k, 1, 'ring', 'mage'); return Math.abs(sellValue(it) - buyPrice(it) / 4) <= buyPrice(it) * 0.01 + 1; });
   // okno postavy: žádné prodejní tlačítko ani zóna; pokus o prodej mimo obchodníka nic neudělá
   showCharacter(); await wait(100);
   r.charHtml = { sellBtn: /Prodat/.test($('modal-box').innerHTML), zone: !!document.querySelector('#modal-box [data-drop="sell"]') };

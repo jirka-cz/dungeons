@@ -52,6 +52,7 @@ Město (obchodník, kovář, truhla, obelisk) → rift zvolené úrovně → pln
 - `PROJEKT.md` a `docs/` – dokumentace pro další vývoj
 
 ## Verze
+- **1.20.8** – výkupní cena snížena na čtvrtinu nákupní ceny (jako WoW).
 - **1.20.7** – prodávat jde jen u obchodníka; výkupní cena je polovina nákupní (dřív asi 3 %); tlačítka „Prodat vše fialové“ a „Prodat vše legendární“ se ukážou, jen když takové předměty v batohu máš (potvrzují se druhým klepnutím).
 - **1.20.6** – pruh zkušeností v okně postavy i talentů: úroveň, kolik máš XP, kolik je potřeba a kolik chybí do další úrovně.
 - **1.20.5** – Kniha kouzel jen v levé ruce a jen jedna. Mág a černokněžník smí do pravé ruky hůl, jednoruční meč nebo palcát; s prázdnou pravou rukou dává útok sama kniha. Knižní legendárky a díly setů patří do levé ruky. Stará uložení: kniha z pravé ruky se přesune do levé, druhá do batohu.

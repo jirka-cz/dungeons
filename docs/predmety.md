@@ -152,7 +152,7 @@ Většinu vzácných předmětů dává boss. Čísla jsou spočítaná z herní
 - Starší předměty si hodnoty nechávají.
 
 ### Prodej
-- Ručně jen u obchodníka, výkup = polovina nákupní ceny (v1.20.7, podrobně `docs/mesto.md`).
+- Ručně jen u obchodníka, výkup = čtvrtina nákupní ceny (v1.20.8, podrobně `docs/mesto.md`).
 
 ### Automatický prodej
 - Nastavuje se po raritách v Nastavení i v okně postavy.

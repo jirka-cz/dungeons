@@ -123,13 +123,13 @@ const EQUIP_ORDER = ['main', 'off', 'head', 'neck', 'cloak', 'chest', 'gloves', 
 // weight = váha při losování rarity (lepší kořist násobí všechny kromě šedé)
 // q = „kvalita“ hodu afixu: vyšší číslo = vysoké hodnoty vzácnější (legendárky mají nejlepší šanci na vysoký hod)
 const RARITIES = {
-  gray:    { name: 'Běžný',      color: '#9d9d9d', weight: 100, minRift: 1,  mult: 1.00, aff: 0, q: 3, sell: 2,  price: 0,   dur: 30 },
-  green:   { name: 'Neobvyklý',  color: '#4fd05a', weight: 30,  minRift: 1,  mult: 1.15, aff: 1, q: 3, sell: 75,  price: 150, dur: 40 },
-  purple:  { name: 'Epický',     color: '#b75cff', weight: 6,   minRift: 4,  mult: 1.35, aff: 2, q: 2.2, sell: 300, price: 600, dur: 50 },
-  orange:  { name: 'Legendární', color: '#ff9a1f', weight: 1,   minRift: 10, mult: 1.60, aff: 3, q: 1.3, sell: 1000, price: 2000, dur: 60 },
-  diamond: { name: 'Diamantový', color: '#5ff0ff', weight: 0.3, minRift: 16, mult: 1.50, aff: 2, q: 1.3, sell: 1500, price: 3000, dur: 60 },
+  gray:    { name: 'Běžný',      color: '#9d9d9d', weight: 100, minRift: 1,  mult: 1.00, aff: 0, q: 3, sell: 1,  price: 0,   dur: 30 },
+  green:   { name: 'Neobvyklý',  color: '#4fd05a', weight: 30,  minRift: 1,  mult: 1.15, aff: 1, q: 3, sell: 38,  price: 150, dur: 40 },
+  purple:  { name: 'Epický',     color: '#b75cff', weight: 6,   minRift: 4,  mult: 1.35, aff: 2, q: 2.2, sell: 150, price: 600, dur: 50 },
+  orange:  { name: 'Legendární', color: '#ff9a1f', weight: 1,   minRift: 10, mult: 1.60, aff: 3, q: 1.3, sell: 500, price: 2000, dur: 60 },
+  diamond: { name: 'Diamantový', color: '#5ff0ff', weight: 0.3, minRift: 16, mult: 1.50, aff: 2, q: 1.3, sell: 750, price: 3000, dur: 60 },
   // Mýtický: nepadá losem rarity, jen z bossů od podzemí 150 (MYTHIC_CHANCE), vždy díl mýtického setu
-  mythic:  { name: 'Mýtický',    color: '#ff4a1a', weight: 0,   minRift: 150, mult: 1.90, aff: 4, q: 0.7, sell: 2500, price: 0,  dur: 80 }
+  mythic:  { name: 'Mýtický',    color: '#ff4a1a', weight: 0,   minRift: 150, mult: 1.90, aff: 4, q: 0.7, sell: 1250, price: 0,  dur: 80 }
 };
 const RARITY_ORDER = ['gray', 'green', 'purple', 'orange', 'diamond', 'mythic'];
 const MYTHIC_CHANCE = 0.01;   // šance, že boss od podzemí 150 pustí mýtický předmět
@@ -712,7 +712,7 @@ function repairCost(it) {
   if (it.dur === undefined || it.dur >= it.maxDur) return 0;
   return Math.max(1, Math.round((it.maxDur - it.dur) / it.maxDur * sellValue(it) * 4));
 }
-// Výkupní cena = polovina nákupní ceny obchodníka (v1.20.7; šedé se nekupují, mýtické se neprodávají – mají vlastní výkup)
+// Výkupní cena = čtvrtina nákupní ceny obchodníka jako ve WoW (v1.20.8, v1.20.7 byla polovina; šedé se nekupují, mýtické se neprodávají – mají vlastní výkup)
 function sellValue(it) { return Math.max(1, Math.round(RARITIES[it.rarity].sell * goldPow(it.ilvl))); }
 function buyPrice(it) { return Math.round(RARITIES[it.rarity].price * goldPow(it.ilvl)); }
 
