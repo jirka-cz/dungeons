@@ -52,7 +52,7 @@ Město (obchodník, kovář, truhla, obelisk) → rift zvolené úrovně → pln
 - `PROJEKT.md` a `docs/` – dokumentace pro další vývoj
 
 ## Verze
-- **1.20.10** – bossové: sloupy světla (Prokletí u Xal'Vora), teplý kruh (Absolutní nula) a další místa kolem hráče se v úzké chodbě už neobjeví ve skále nebo za zdí. Když se náhodné místo nenajde, vybere se dlaždice, na kterou se dá dojít (6 % až 6 dlaždic cesty).
+- **1.20.10** – bossové: sloupy světla (Prokletí u Xal'Vora), teplý kruh (Absolutní nula) a další místa kolem hráče se v úzké chodbě už neobjeví ve skále nebo za zdí. Když se náhodné místo nenajde, vybere se dlaždice, na kterou se dá dojít (u sloupů světla 4–6 dlaždic cesty).
 - **1.20.9** – odpočinek v podzemí: mimo boj (4 s bez útoku) se život obnovuje o **2 % za sekundu** (dřív většina tříd v podzemí neměla žádnou obnovu, „150 %“ z nuly). Nepřátelé za zdí už nezasáhnou zblízka ani výbuchem a za zdí nezačnou útok – obejdou ji, takže tě zbytečně nedrží „v boji“.
 - **1.20.8** – výkupní cena snížena na čtvrtinu nákupní ceny (jako WoW).
 - **1.20.7** – prodávat jde jen u obchodníka; výkupní cena je polovina nákupní (dřív asi 3 %); tlačítka „Prodat vše fialové“ a „Prodat vše legendární“ se ukážou, jen když takové předměty v batohu máš (potvrzují se druhým klepnutím).
