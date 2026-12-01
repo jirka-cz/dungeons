@@ -52,6 +52,7 @@ Město (obchodník, kovář, truhla, obelisk) → rift zvolené úrovně → pln
 - `PROJEKT.md` a `docs/` – dokumentace pro další vývoj
 
 ## Verze
+- **1.20.9** – odpočinek v podzemí: mimo boj (4 s bez útoku) se život obnovuje o **2 % za sekundu** (dřív většina tříd v podzemí neměla žádnou obnovu, „150 %“ z nuly). Nepřátelé za zdí už nezasáhnou zblízka ani výbuchem a za zdí nezačnou útok – obejdou ji, takže tě zbytečně nedrží „v boji“.
 - **1.20.8** – výkupní cena snížena na čtvrtinu nákupní ceny (jako WoW).
 - **1.20.7** – prodávat jde jen u obchodníka; výkupní cena je polovina nákupní (dřív asi 3 %); tlačítka „Prodat vše fialové“ a „Prodat vše legendární“ se ukážou, jen když takové předměty v batohu máš (potvrzují se druhým klepnutím).
 - **1.20.6** – pruh zkušeností v okně postavy i talentů: úroveň, kolik máš XP, kolik je potřeba a kolik chybí do další úrovně.

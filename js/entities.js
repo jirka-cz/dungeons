@@ -505,7 +505,7 @@ function explodeBloater(m) {
   burst(m.x, m.y, '#9ac040', 30, 110);
   ringFx(m.x, m.y, 36, '#9ac040', 0.35, 3);
   shake(2);
-  eachHero(h => { if (dist(m, h) < 38) hurtHero(m.atk * 1.4, m.atkElem, m); }, true);
+  eachHero(h => { if (dist(m, h) < 38 && lineOfSight(G.world, m.x, m.y, h.x, h.y)) hurtHero(m.atk * 1.4, m.atkElem, m); }, true);
   hazard({ x: m.x, y: m.y, r: 20, delay: 0, dur: 3, dps: m.atk * 0.25, elem: 'nature', color: '#7ab03a', pool: true });
 }
 
@@ -608,7 +608,8 @@ function monsterThink(m, dt) {
   const range = m.r + h.r + 6;
   switch (m.ai) {
     case 'melee': case 'swarm':
-      if (d > range) monsterMoveToward(m, h.x, h.y, spd, dt);
+      // přes zeď neútočí – obejde ji
+      if (d > range || !lineOfSight(G.world, m.x, m.y, h.x, h.y)) monsterMoveToward(m, h.x, h.y, spd, dt);
       else if (m.cd <= 0) { m.wind = m.ai === 'swarm' ? 0.2 : 0.35; m.cd = m.ai === 'swarm' ? 0.9 : 1.3; }
       break;
     case 'ranged': {
@@ -633,7 +634,7 @@ function monsterThink(m, dt) {
         m.face = Math.cos(a) > 0 ? 1 : -1;
         hazardLine(m.x, m.y, a, 120, 0.55);
         m.spec = 4;
-      } else if (d > range) monsterMoveToward(m, h.x, h.y, spd, dt);
+      } else if (d > range || !los) monsterMoveToward(m, h.x, h.y, spd, dt);
       else if (m.cd <= 0) { m.wind = 0.3; m.cd = 1.2; }
       break;
     }
@@ -652,7 +653,7 @@ function monsterStrike(m, d) {
     return;
   }
   m.atkAnim = 0.15;
-  if (d <= m.r + h.r + 12) hurtHero(m.atk, m.atkElem, m);
+  if (d <= m.r + h.r + 12 && lineOfSight(G.world, m.x, m.y, h.x, h.y)) hurtHero(m.atk, m.atkElem, m);   // přes zeď nezasáhne
 }
 
 function alertPack(m) {

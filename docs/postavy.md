@@ -100,5 +100,7 @@ Povolené kombinace: `RACE_CLASSES` a `raceAllows()` v `js/data.js`. Obrazovka t
 ### Obnova v boji a mimo boj (v1.16)
 - Když na hrdinu útočí nepřítel (i když uhne), je **v boji** ještě 4 s po posledním útoku (`inCombat`, `COMBAT_T` v `js/data.js`, `attackedT` v `hurtHero`).
 - V boji se život obnovuje jen na **25 %** a mana/soustředění/duch na **60 %** (od 1.20.4), mimo boj obojí na **150 %** (`REGEN_COMBAT`, `REGEN_COMBAT_RES`, `REGEN_REST`). Základní obnova zdroje (od 1.20.4): mág 3/s, černokněžník 2,8/s, lovec 3/s, druid 2,6/s. Zdroj za zabití nejvýš **6 za sekundu** (`KILL_RES_CAP`), kritické zásahy vrací zdroj nejvýš 2× za sekundu. Ve městě beze změny (+10 % života za sekundu). Zuřivost válečníka se nemění.
+- **Odpočinek v podzemí** (od 1.20.9): mimo boj se navíc obnovuje **2 % života za sekundu** (`REGEN_REST_BASE`). Dřív většina tříd v podzemí žádnou obnovu života neměla (regenerace jen z druida, talentů a předmětů), takže „150 %“ z nuly byla nula.
+- Nepřítel za zdí do boje nevtáhne (od 1.20.9): útok zblízka, nabíhač a výbuch měchýře zasáhnou jen s výhledem (`lineOfSight`); bez výhledu nepřítel zeď obchází a útok nezačne. Kaluže na zemi (stojíš v nich) a střely dál počítají jako boj.
 - Lišta efektů ukazuje „V boji“ (červeně) nebo „Odpočinek“ (zeleně).
 

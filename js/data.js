@@ -1,6 +1,6 @@
 // Herní data a balanc. Změna čísla = jiná obtížnost.
 
-const GAME_VERSION = '1.20.8';
+const GAME_VERSION = '1.20.9';
 const TILE = 16;                 // velikost dlaždice v px
 const VIEW_W = 460, VIEW_H = 260; // logické rozlišení světa (zvětšuje se pixelově)
 
@@ -253,7 +253,8 @@ const INV_MAX = 40, STASH_MAX = 60;
 const POTION_CD = 15, POTION_HEAL = 0.5, GLOBE_HEAL = 0.2;
 const GLOBE_RES = 0.25;          // lahvička many/zdroje doplní 25 % maxima
 // Obnova života a zdroje: v boji (útočí na tebe, a ještě COMBAT_T s potom) jen 25 %, mimo boj 150 %
-const COMBAT_T = 4, REGEN_COMBAT = 0.25, REGEN_REST = 1.5;
+// Mimo boj v podzemí navíc základní obnova REGEN_REST_BASE života za sekundu (od 1.20.9 – většina tříd jinak obnovu nemá)
+const COMBAT_T = 4, REGEN_COMBAT = 0.25, REGEN_REST = 1.5, REGEN_REST_BASE = 0.02;
 // Zdroj (mana, soustředění, duch) se v boji obnovuje rychlostí 60 % (život jen 25 %); zdroj za zabití nejvýš 6 za sekundu
 const REGEN_COMBAT_RES = 0.6, KILL_RES_CAP = 6;
 function inCombat(h) { return G.scene === 'rift' && !!h && G.time - (h.attackedT == null ? -99 : h.attackedT) < COMBAT_T; }
