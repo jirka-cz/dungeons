@@ -27,6 +27,9 @@ Ve hře se rifty jmenují **Podzemí** (od 1.7.2). V kódu a v dokumentaci zůst
 - Mají víc života (×2,6) a útoku (×1,25) a dávají víc XP, postupu a zlata (`ELITE_MULT`). Od 1.10.0 je doprovází 4–6 běžných nepřátel.
 - Šance na elitu roste s úrovní (max. 50 %).
 
+## Místa pro útoky bossů (od v1.20.10)
+`openSpot` hledá náhodné volné místo s přímou cestou od hráče; když ho nenajde (úzká chodba), `reachableSpot` vybere dlaždici, na kterou se dá dojít (vzdálenost cesty minD–maxD). Dřív se bralo nejbližší volné místo kdekoli – sloup světla nebo teplý kruh tak padl do skály (asi 3 % případů v chodbách) nebo za zeď.
+
 ## Jatka – velké skupiny (od v1.10.0)
 Cíl: hodně nepřátel jako v Diablu 3, ale bez záplavy zlata. Nastavení v `RIFT` (`js/data.js`), rozmístění v `populateRift` (`js/rift.js`), slabší dav v `spawnMonster` (`js/entities.js`).
 

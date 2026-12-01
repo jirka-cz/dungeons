@@ -23,7 +23,31 @@ function openSpot(x, y, r, minD, maxD, tries = 24) {
     const a = Math.random() * Math.PI * 2, d = rand(minD, maxD), px = x + Math.cos(a) * d, py = y + Math.sin(a) * d;
     if (!circleBlocked(G.world, px, py, r) && lineClear(G.world, x, y, px, py, 3)) return { x: px, y: py };
   }
-  return nearestFree(G.world, x + rand(-minD, minD), y + rand(-minD, minD), r);
+  return reachableSpot(x, y, minD, maxD);
+}
+
+// Náhradní místo (od 1.20.10): dlaždice, na kterou se dá z (x, y) dojít, ve vzdálenosti cesty minD–maxD.
+// Dřív se bralo nejbližší volné místo kdekoli – v úzké chodbě tak sloup světla nebo bezpečný kruh padl
+// do vedlejší místnosti za zdí nebo přímo do skály.
+function reachableSpot(x, y, minD, maxD) {
+  const W = G.world, sx = Math.floor(x / TILE), sy = Math.floor(y / TILE);
+  if (!isFloor(W, sx, sy)) return nearestFree(W, x, y, 4);
+  const lo = Math.max(1, Math.round(minD / TILE)), hi = Math.max(lo, Math.round(maxD / TILE)), lim = hi * 2;
+  const seen = new Set([sy * W.w + sx]), good = [];
+  let q = [[sx, sy]], far = [sx, sy];
+  for (let d = 0; d < lim && q.length; d++) {
+    const nq = [];
+    for (const [tx, ty] of q) for (const [ox, oy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const nx = tx + ox, ny = ty + oy, k = ny * W.w + nx;
+      if (seen.has(k) || !isFloor(W, nx, ny)) continue;
+      seen.add(k); nq.push([nx, ny]); far = [nx, ny];
+      if (d + 1 >= lo && d + 1 <= hi) good.push([nx, ny]);
+    }
+    q = nq;
+    if (good.length && d + 1 >= hi) break;
+  }
+  const [tx, ty] = good.length ? pick(good) : far;
+  return { x: tx * TILE + TILE / 2, y: ty * TILE + TILE / 2 };
 }
 
 function bossHint(text, color) { G.banner = { text, color: color || '#ffb060', t: 0 }; }
