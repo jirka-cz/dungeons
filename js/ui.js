@@ -395,8 +395,6 @@ function showCharacter() {
         <div class="bag" data-drop="inv">${bagCells('inv', INV_MAX, UI.sel)}</div>
         <div class="bag-actions">
           <button onclick="UI.invSort='${UI.invSort === 'score' ? 'rarity' : 'score'}';showCharacter()">Řadit: ${UI.invSort === 'score' ? 'síla' : 'rarita'}</button>
-          <button onclick="bulkSell('gray')">Prodat šedé</button><button onclick="bulkSell('green')">Prodat šedé a zelené</button>
-          <div class="sell-zone" data-drop="sell">Sem přetáhni pro prodej ${GI}</div>
         </div>
         <div class="autosell-row"><span class="muted small">Automaticky prodávat sebrané:</span>
           ${RARITY_ORDER.map(r => `<label class="check small"><input type="checkbox" ${G.save.settings.autoSell[r] ? 'checked' : ''} onchange="G.save.settings.autoSell['${r}']=this.checked;persist()"> <span style="color:${RARITIES[r].color}">${RARITIES[r].name}</span></label>`).join('')}
@@ -418,13 +416,30 @@ function detailHtml() {
   const btns = slots.map(sl => `<button class="${sl === best.slot ? 'primary' : ''}" onclick="equipTo(itemBySrc('${UI.sel}'),'${sl}','${w}');UI.sel=null;refreshPanel()">Nasadit ${slots.length > 1 ? names[sl] : ''}</button>`).join('');
   const g = Math.round(best.gain);
   const cmp = best.slot ? displaced(it, best.slot).map(d => G.char.equip[d]) : [];
-  return `<div class="cmp"><div>${itemHtml(it, `<div class="item-act">${slots.length ? `<span class="${g > 0 ? 'up' : 'down'}">${g > 0 ? '▲' : '▼'} ${Math.abs(g)}</span>` : ''}${btns}
-      <button onclick="sellItem('${w}',${it.uid});UI.sel=null;refreshPanel()">Prodat +${fmt(sellValue(it))} ${GI}</button></div>`)}</div>
+  return `<div class="cmp"><div>${itemHtml(it, `<div class="item-act">${slots.length ? `<span class="${g > 0 ? 'up' : 'down'}">${g > 0 ? '▲' : '▼'} ${Math.abs(g)}</span>` : ''}${btns}</div>`)}</div>
     ${cmp.length ? `<div><div class="muted small">Teď nasazeno:</div>${cmp.map(c => itemHtml(c)).join('')}</div>` : ''}</div>`;
 }
 
-function bulkSell(r) {
-  const [n, gold] = sellUpTo(r);
+// Tlačítka hromadného prodeje u obchodníka – jen pro rarity, které v batohu opravdu jsou
+function bulkSellButtons() {
+  const has = r => G.char.inv.some(it => it.rarity === r);
+  const b = [];
+  if (has('gray')) b.push(`<button onclick="bulkSell('gray')">Prodat šedé</button>`);
+  if (has('green')) b.push(`<button onclick="bulkSell('green')">Prodat ${has('gray') ? 'šedé a zelené' : 'zelené'}</button>`);
+  if (has('purple')) b.push(`<button onclick="bulkSell('purple',true)" style="color:${RARITIES.purple.color}">Prodat vše fialové</button>`);
+  if (has('orange')) b.push(`<button onclick="bulkSell('orange',true)" style="color:${RARITIES.orange.color}">Prodat vše legendární</button>`);
+  return b.join('');
+}
+function bulkSell(r, exact) {
+  if (UI.modalKind !== 'vendor') return;   // prodávat jde jen u obchodníka
+  if (exact && UI.sellAsk !== r) {          // fialové a legendární: potvrdit druhým klepnutím
+    UI.sellAsk = r; const n = G.char.inv.filter(it => it.rarity === r).length;
+    const g = G.char.inv.filter(it => it.rarity === r).reduce((s, it) => s + sellValue(it), 0);
+    toast(`Opravdu prodat ${n} × ${RARITIES[r].name.toLowerCase()} za ${fmt(g)} zlata? Klepni na tlačítko znovu.`);
+    clearTimeout(UI.sellAskT); UI.sellAskT = setTimeout(() => { UI.sellAsk = null; }, 4000); return;
+  }
+  UI.sellAsk = null;
+  const [n, gold] = sellUpTo(r, exact);
   UI.sel = null;
   toast(n ? `Prodáno ${n} předmětů za ${fmt(gold)} zlata` : 'Nic k prodeji');
   refreshPanel();
@@ -482,7 +497,7 @@ function showVendor() {
         <div class="sell-zone big" data-drop="sell">Sem přetáhni pro prodej ${GI}</div></div>
       <div><div class="bag-head"><b>Batoh</b> <span class="muted small">${G.char.inv.length}/${INV_MAX}</span></div>
         <div class="bag" data-drop="inv">${bagCells('inv', INV_MAX, UI.sel)}</div>
-        <div class="bag-actions"><button onclick="bulkSell('gray')">Prodat šedé</button><button onclick="bulkSell('green')">Prodat šedé a zelené</button></div></div>
+        <div class="bag-actions">${bulkSellButtons()}</div></div>
     </div>
     <div class="detail-box">${det}</div>
     <div class="actions"><button onclick="closeMenu()">Zavřít</button></div>`, true, 'vendor');
@@ -1039,6 +1054,7 @@ function dropItemTo(src, dst) {
   const [dw, did] = dst.split(':');
   if (w === 'shop') { if (dw === 'inv') buyItem(it.uid); else if (dw === 'eq') buyItem(it.uid, did); return; }
   if (dw === 'sell') {
+    if (UI.modalKind !== 'vendor') return;   // prodávat jde jen u obchodníka
     G.save.gold += sellValue(it);
     if (w === 'eq') { delete G.char.equip[id]; onGearChange(); } else removeFrom(w, it.uid);
     toast(`Prodáno: ${it.name} za ${fmt(sellValue(it))} zlata`); persist(); return;

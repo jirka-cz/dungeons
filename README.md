@@ -52,6 +52,7 @@ Město (obchodník, kovář, truhla, obelisk) → rift zvolené úrovně → pln
 - `PROJEKT.md` a `docs/` – dokumentace pro další vývoj
 
 ## Verze
+- **1.20.7** – prodávat jde jen u obchodníka; výkupní cena je polovina nákupní (dřív asi 3 %); tlačítka „Prodat vše fialové“ a „Prodat vše legendární“ se ukážou, jen když takové předměty v batohu máš (potvrzují se druhým klepnutím).
 - **1.20.6** – pruh zkušeností v okně postavy i talentů: úroveň, kolik máš XP, kolik je potřeba a kolik chybí do další úrovně.
 - **1.20.5** – Kniha kouzel jen v levé ruce a jen jedna. Mág a černokněžník smí do pravé ruky hůl, jednoruční meč nebo palcát; s prázdnou pravou rukou dává útok sama kniha. Knižní legendárky a díly setů patří do levé ruky. Stará uložení: kniha z pravé ruky se přesune do levé, druhá do batohu.
 - **1.20.4** – mana a ostatní zdroje znovu omezují: zdroj za zabití výrazně menší (Mana z duší 1 místo 4 za úroveň…) a nejvýš 6 za sekundu, takže plošná kouzla v davu už nedávají nekonečnou manu; kritický zásah vrací zdroj nejvýš 2× za sekundu. Na oplátku rychlejší základní obnova (mág 3/s) a v boji se zdroj obnovuje na 60 % (život dál 25 %), takže na strážce zbude víc kouzel než dřív.

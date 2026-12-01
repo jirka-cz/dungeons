@@ -151,6 +151,9 @@ Většinu vzácných předmětů dává boss. Čísla jsou spočítaná z herní
 - Příklad „% útok“: úroveň 41 průměr 3,4–3,9 %, max 5,5 % (dřív průměr 5,2 %, max 6,1 %); úroveň 100 průměr 5,6–6,5 %, max 9 % (dřív průměr 8,9 %, max 10,5 %).
 - Starší předměty si hodnoty nechávají.
 
+### Prodej
+- Ručně jen u obchodníka, výkup = polovina nákupní ceny (v1.20.7, podrobně `docs/mesto.md`).
+
 ### Automatický prodej
 - Nastavuje se po raritách v Nastavení i v okně postavy.
 - Ve výchozím stavu je vypnutý pro všechny rarity (rozhodnutí v1.0.3, migrace `sellFix103`).

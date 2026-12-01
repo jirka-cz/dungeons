@@ -94,6 +94,7 @@ function onGearChange() {
 function sellValueOf(it) { return sellValue(it); }
 
 function sellItem(where, uid) {
+  if (typeof UI !== 'undefined' && UI.modalKind !== 'vendor') return;   // prodávat jde jen u obchodníka
   const L = listOf(where), it = L.find(x => x.uid === uid);
   if (!it) return;
   G.save.gold += sellValue(it);
@@ -101,11 +102,13 @@ function sellItem(where, uid) {
   persist();
 }
 
-function sellUpTo(rarity) {
+// Hromadný prodej u obchodníka: exact = jen tahle rarita, jinak všechno do této rarity
+function sellUpTo(rarity, exact) {
   const max = RARITY_ORDER.indexOf(rarity);
   let n = 0, gold = 0;
   G.char.inv = G.char.inv.filter(it => {
-    if (RARITY_ORDER.indexOf(it.rarity) <= max) { gold += sellValue(it); n++; return false; }
+    const ri = RARITY_ORDER.indexOf(it.rarity);
+    if (exact ? ri === max : ri <= max) { gold += sellValue(it); n++; return false; }
     return true;
   });
   G.save.gold += gold;

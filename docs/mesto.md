@@ -29,6 +29,9 @@ Mapa 40 × 28 dlaždic, obklopená lesem, s cestami a pochodněmi (`genTown()` v
 
 ### Obchod (v1.9.0)
 - Nabídka 10 kusů podle nejvyššího odemčeného podzemí a třídy (`vendorStock`). Ceny podle rarity a úrovně předmětu (`buyPrice`, `sellValue` v `js/items.js`).
+- **Prodávat jde jen u obchodníka** (od v1.20.7): v okně postavy prodej není (ani tlačítko, ani přetažení). Výjimkou je automatický prodej sebraných předmětů (nastavení).
+- **Výkupní cena = polovina nákupní ceny** (od v1.20.7; šedé 2, mýtické 2 500 × násobek úrovně).
+- Hromadný prodej (`bulkSellButtons`): tlačítka jen pro rarity, které v batohu jsou – „Prodat šedé“, „Prodat šedé a zelené“, „Prodat vše fialové“, „Prodat vše legendární“. Fialové a legendární se potvrzují druhým klepnutím. Diamantové a mýtické se hromadně neprodávají.
 - **Stav obchodníka je u každé postavy** a ukládá se (`ch.vendor = { lvl, rolls, stock }`): úroveň obchodníka, počet placených obnovení, aktuální zboží. Zboží tedy nezmizí znovunačtením stránky ani teleportem do města.
 - **Nové zboží zdarma jen po dokončeném podzemí** (zabitý strážce, `vendorRiftDone`; ve hře více hráčů to hostitel pošle i spoluhráčům). Dřív se zboží měnilo při každém návratu do města – i teleportem.
 
