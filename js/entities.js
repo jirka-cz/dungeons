@@ -77,7 +77,7 @@ function heroStats(ch) {
   m.hpPct += m.sta * ATTR_FX.staHp;
   if (m.titanGrip >= 2 && gearConds(ch).dw2) m.atkPct += 0.08;   // trpaslík s talentem Titánský stisk
   if (c.res.regen > 0) m.resRegenPct += m.spi * ATTR_FX.spiRegen; else m.genPct += m.spi * ATTR_FX.spiGen;
-  const lvm = levelMul(ch.level);
+  const lvm = levelMul(ch.level), rlv = resLevelMul(ch.cls, ch.level);
   const atk = (r.atk * c.atk * (1 + LVL_ATK * L) + m.atk) * (1 + m.atkPct) * lvm;
   const elemMul = { chaos: 1 };
   ['phys', 'fire', 'frost', 'shadow', 'nature', 'arcane'].forEach(e => elemMul[e] = 1 + m[e + 'Pct']);
@@ -107,7 +107,7 @@ function heroStats(ch) {
     healMul: 1 + m.healPct,
     petMul: 1 + m.petPct, petCount: m.petCount,
     rebirth: m.rebirth > 0, titanGrip: m.titanGrip > 0,
-    resMax: c.res.max + (m.resMax || 0), resRegen: c.res.regen > 0 ? c.res.regen * (1 + (m.resRegenPct || 0)) : c.res.regen,
+    resMax: Math.round(c.res.max * rlv) + (m.resMax || 0), resRegen: c.res.regen > 0 ? c.res.regen * rlv * (1 + (m.resRegenPct || 0)) : c.res.regen,
     genMul: 1 + (m.genPct || 0), cdr: Math.min(0.5, (m.cdr || 0) + (m.skillCd || 0) * 0.1), skillMul: 1 + (m.skillPct || 0),
     petSpd: m.petSpd || 0, petLs: m.petLs || 0,
     attrs: { str: m.str, agi: m.agi, int: m.int, sta: m.sta, spi: m.spi }, mainVal,

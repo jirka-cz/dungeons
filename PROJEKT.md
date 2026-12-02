@@ -7,7 +7,7 @@ Tohle je hlavní vstupní bod pro každý nový chat s Claudem. Popisuje, co hra
 - Hraje se na počítači i na mobilu (na výšku i na šířku).
 - Zdarma pro kamarády. Každý má vlastní uložené postavy v prohlížeči (localStorage) a může je přenést na jiné zařízení krátkým kódem (přímé spojení přes PeerJS) nebo záložním dlouhým kódem.
 - Autor (Jirka) neprogramuje. Všechno vzniká přes zadání v češtině, Claude píše kód, testuje ho a vysvětluje změny srozumitelně.
-- Aktuální verze: **1.21.0** (konstanta `GAME_VERSION` v `js/data.js`).
+- Aktuální verze: **1.21.1** (konstanta `GAME_VERSION` v `js/data.js`).
 
 ## Kde hra běží
 | Co | Kde |
@@ -72,7 +72,7 @@ Každé větší téma má vlastní dokument a vlastní chat (viz `docs/CHATY.md
 
 ## Rozhodnutí, která platí (neměnit bez dotazu)
 - **Bez stropu úrovně** (endless). Vyšší úrovně jdou pomaleji, nad úrovní 60 je talentový bod jen za každé 3 úrovně.
-- **Žádné body vlastností za úroveň** (rozhodnuto 30. 11. 2026). Vlastnosti (síla, obratnost, intelekt, výdrž, moudrost) dávají jen předměty; úroveň dává talentový bod a +1 % útoku a života. Ruční ani automatické body nepřidávat.
+- **Žádné body vlastností za úroveň** (rozhodnuto 30. 11. 2026). Vlastnosti (síla, obratnost, intelekt, výdrž, moudrost) dávají jen předměty; úroveň dává talentový bod, +1 % útoku a života a kouzelníkům (a lovci, druidovi) víc many/zdroje – +0,5 % za úroveň, nejvýš +30 % (Jirka 2. 12. 2026, „decentně, případně zvýšíme“). Ruční ani automatické body nepřidávat.
 - **Klíčová pasivka** (zlatý uzel): nejvýš jedna v každém stromu, ne jedna celkem.
 - **Portréty postav zůstávají pixelové.** Malované portréty byly zkoušené a zamítnuté.
 - **Ikony** jen z game-icons.net (CC BY 3.0, uvést autory). Žádné emoji jako ikony dovedností.

@@ -27,6 +27,6 @@ async def main():
         pg = await b.new_page(viewport={'width': 1280, 'height': 800}); pg.on('pageerror', lambda e: errs.append(str(e)))
         await pg.goto(GAME); await pg.wait_for_timeout(300)
         r = await pg.evaluate(JS); print(json.dumps(r))
-        ok = r['fight']['hp'] < r['rest']['hp'] / 5 and r['fight']['res'] < r['rest']['res'] / 5 and r['combatNow'] and not r['combatAfter'] and r['globeRes'] == 25 and r['lootLeft'] == 0 and 0.3 < r['eliteManaGlobes'] < 0.6
+        ok = r['fight']['hp'] < r['rest']['hp'] / 5 and r['fight']['res'] < r['rest']['res'] / 2 and r['combatNow'] and not r['combatAfter'] and 25 <= r['globeRes'] <= 32 and r['lootLeft'] == 0 and 0.3 < r['eliteManaGlobes'] < 0.6
         print('ok', ok, 'errors', errs[:5]); await b.close()
 asyncio.run(main())

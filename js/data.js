@@ -1,6 +1,6 @@
 // Herní data a balanc. Změna čísla = jiná obtížnost.
 
-const GAME_VERSION = '1.21.0';
+const GAME_VERSION = '1.21.1';
 const TILE = 16;                 // velikost dlaždice v px
 const VIEW_W = 460, VIEW_H = 260; // logické rozlišení světa (zvětšuje se pixelově)
 
@@ -46,6 +46,10 @@ function raceAllows(race, cls) { return !RACE_CLASSES[race] || RACE_CLASSES[race
 
 const LEVEL_CAP = Infinity;   // bez stropu – vyšší úrovně jdou čím dál pomaleji
 const LVL_HP = 0.09, LVL_ATK = 0.07, LVL_DEF = 0.5;
+// Mana, soustředění a duch rostou s úrovní (od 1.21.1): maximum i obnova +0,5 % za úroveň, nejvýš +30 % (úroveň 61).
+// Zuřivost válečníka se nemění. Ceny kouzel jsou pevné, proto jen decentně – kontrola tests/mana.py.
+const LVL_RES = 0.005, LVL_RES_CAP = 0.3;
+function resLevelMul(cls, lvl) { return CLASSES[cls].res.regen > 0 ? 1 + Math.min(LVL_RES_CAP, LVL_RES * (lvl - 1)) : 1; }
 // XP na další úroveň: do úrovně 30 +17 % za úroveň jako dřív, pak růst zpomaluje k +1,5 % (úroveň 100 ≈ 3 mil., 200 ≈ 33 mil.)
 // Velká čísla zkráceně: 12 345 → „12,3 tis.“, 4 500 000 → „4,5 mil.“
 function fmtBig(v) {
