@@ -94,7 +94,7 @@ function initInput() {
     if (e.button === 2) { G.input.r = true; if (G.hero && !modalOpen()) useBarSlot(1); return; }
     if (e.button !== 0) return;
     G.input.l = true; G.input.lDownT = 0;
-    clickWorld(e.pointerType === 'touch');
+    if (clickWorld(e.pointerType === 'touch') === 'player') return;   // klik na spoluhráče = nabídka, ne útok
     if (G.hero && !modalOpen() && G.scene === 'rift' && !G.touch) useBarSlot(0);
   });
   window.addEventListener('pointermove', e => { G.input.mx = e.clientX; G.input.my = e.clientY; });
@@ -138,6 +138,7 @@ function clickWorld(touch) {
   const h = G.hero;
   if (!h || h.dead || G.scene === 'menu') return;
   const p = toWorld(G.input.mx, G.input.my);
+  if (netLive() && !modalOpen()) { const pl = playerAt(p.x, p.y); if (pl) { showPlayerMenu(pl.netId); return 'player'; } }
   h.interact = null; h.target = null;
   // NPC / objekty / portál (pohyb je na klávesnici, klik jen na postavy a portál)
   if (G.scene === 'town') {

@@ -405,6 +405,7 @@ textarea { width: 100%; margin-top: 10px; background: var(--bg); color: var(--te
 
 /* ---------- Hra více hráčů ---------- */
 #party { position: absolute; left: 8px; top: 34%; display: flex; flex-direction: column; gap: 6px; pointer-events: none; width: 140px; }
+#party { z-index: 2; } #party .pf { pointer-events: auto; cursor: pointer; }   /* nad plochou joysticku – na rámeček jde klepnout */ #party .pf:hover { border-color: var(--gold); }
 .pf { background: rgba(10,8,18,0.72); border: 1px solid #3a3448; border-radius: 6px; padding: 4px 6px; font-size: 11px; text-shadow: 0 1px 2px #000; }
 .pf-top { display: flex; align-items: center; gap: 4px; white-space: nowrap; overflow: hidden; }
 .pf-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
@@ -496,3 +497,17 @@ body.touch-ui #party { top: auto; bottom: 46%; width: 120px; }
 .ver-box { padding: 8px 10px; margin-bottom: 10px; border: 1px solid var(--border); border-radius: 6px; background: rgba(255,255,255,0.03); }
 .ver-box button { padding: 3px 8px; margin-left: 4px; }
 .err-log { width: 100%; box-sizing: border-box; height: 140px; font: 11px/1.35 ui-monospace, monospace; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 6px; resize: vertical; }
+
+/* ---------- Spoluhráči: nabídka, prozkoumání, obchod ---------- */
+.pl-menu { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; } .pl-menu button { font-size: 15px; padding: 10px; }
+.trade { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tr-side { border: 2px solid #3a3448; border-radius: 8px; padding: 8px 10px; background: rgba(255,255,255,0.03); transition: border-color 0.2s; }
+.tr-side.acc { border-color: #4fd05a; background: rgba(79,208,90,0.08); }
+.tr-side h4 { margin: 0 0 6px; }
+.tr-slots { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+.tr-gold { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+.tr-gbtn { display: flex; gap: 4px; flex-wrap: wrap; } .tr-gbtn button { flex: 1; min-width: 52px; padding: 6px 4px; }
+.tr-gin { width: 120px; font: inherit; padding: 5px 6px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); color: var(--text); }
+.tr-state { margin-top: 6px; font-size: 12px; color: var(--muted); } .tr-side.acc .tr-state { color: #4fd05a; font-weight: 600; }
+.tr-bag .cell[data-intrade] { opacity: 0.35; outline: 2px dashed var(--gold); outline-offset: -3px; }
+@media (max-width: 640px) { .trade { grid-template-columns: 1fr; } .tr-slots { grid-template-columns: repeat(6, 1fr); } }

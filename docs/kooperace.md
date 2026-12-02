@@ -39,6 +39,13 @@ Hráč si postavu vyexpí sám a stejnou postavu pak použije ve společné hře
 - **Různé verze hry** se nespojí (hláška „obnovte stránku“).
 - Ve hře více hráčů se hra s otevřeným oknem (batoh, talenty) **nezastavuje**.
 
+## Spoluhráči: prozkoumání a obchod (od 1.21.0)
+- **Klik na spoluhráče** ve světě (město i podzemí) nebo na jeho **rámeček vlevo** → nabídka **Prozkoumat výbavu / Obchodovat**. Rámeček je nad plochou joysticku, aby na něj šlo na mobilu klepnout.
+- **Prozkoumání:** výbava (panáček jako v okně postavy), útok, obrana, život, atributy, kritické a pohyb. Na předmět se dá klepnout (detail dole) nebo najet myší (porovnání s mou výbavou). **Na jakoukoli vzdálenost**, výbava se obnovuje každé 2 s; okno se zavře jen při odpojení hráče. Výbavu všech zná hostitel (zprávy `char` od hostů), proto na žádost odpovídá sám.
+- **Obchod** (jako ve WoW): žádost → druhý přijme / odmítne → okno se dvěma stranami po **6 políčkách**. Klepnutím na předmět v batohu se přidá, klepnutím v nabídce (nebo znovu v batohu) se vrátí. **Zlato:** tlačítka −1000 / −100 / +100 / +1000, na počítači navíc pole pro číslo (na mobilu není, aby nevyskakovala klávesnice). Každá změna kterékoli strany **zruší obě potvrzení**. Obchod proběhne, až potvrdí oba. Funguje na jakoukoli vzdálenost (rozhodnuto stejně jako u prozkoumání).
+- Kontroly: dost místa v batohu na přijímané předměty (jinak nejde potvrdit), dost zlata. Přijaté předměty dostanou nové `uid`. Zavření okna (křížek, Esc, jiné okno) = zrušení obchodu; odpojení = konec obchodu i prozkoumání.
+- Provedení: zakladatel obchodu po potvrzení obou pošle `do` (s čísly verzí nabídek), druhý ověří, provede a odpoví `done`, pak provede zakladatel. Zprávy typu `pl` jdou přes hostitele (`plHostRoute`), host ↔ host taky.
+
 ## Prodleva a spravedlnost
 - Vlastní pohyb hosta je okamžitý (o poloze rozhoduje jeho hra). Kouzla: animace, zvuk a přebíjení hned, výsledek (poškození, výbuch, střela) za dobu odezvy (typicky 30–100 ms).
 - Pohyb, který způsobí hra (skok, výpad, hák, vír, oživení), určí hostitel a host se přizpůsobí.
@@ -64,6 +71,7 @@ Hráč si postavu vyexpí sám a stejnou postavu pak použije ve společné hře
 
 ## Testy
 - `python3 tests/net.py '{"secs":110}'` – **skutečné WebRTC**, 3 okna (hostitel + 2 hosté): založení, připojení, město, odmítnutí, vypršení, přijetí návrhu, společné podzemí s boty (XP, zlato, předměty, smrt), odchod a návrat do podzemí, konec podzemí, uložení hostů, odpojení hosta, zavření místnosti. Potřebuje `npm install peer`.
+- `python3 tests/nettrade.py` – klik na hráče, prozkoumání (obnova, odpojení), obchod hostitel ↔ host i host ↔ host, reset potvrzení, zrušení křížkem, plný batoh.
 - `python3 tests/netboss.py` – všech 8 bossů u hosta (vzhled, život, poloha).
 - `python3 tests/netvote.py` – zavření okna návrhu křížkem / Esc, opakovaný návrh, život bosse u hosta.
 - `python3 tests/netdrop.py` – výpadek uprostřed podzemí: náhlé přerušení spojení a 25 s ticha → host se sám vrátí do podzemí.

@@ -69,6 +69,7 @@
 - **Návrh podzemí:** u obelisku tlačítko „Navrhnout“; ostatním okno s úrovní, informací o síle a odpočtem 30 s (Přijmout / Odmítnout); navrhovatel vidí, kdo už souhlasí, a může návrh zrušit.
 - Nad spoluhráči jejich jméno, kroužek oživování nad padlým.
 - V družině se hra s otevřeným oknem nezastavuje.
+- **Spoluhráč** (klik na něj nebo na jeho rámeček): nabídka Prozkoumat / Obchodovat; okno **Výbava: jméno** (panáček, hlavní staty, detail předmětu); okno **Obchod** (dvě strany po 6 políčkách, zlato ±100/±1000, na počítači i číslo, zelený rámeček = potvrzeno, batoh pod tím – klepnutí přidá/vrátí).
 
 ## Lišta efektů (od 1.13.1)
 - Pod ukazatelem podzemí (`#buffs`, `renderBuffs` a `heroEffects` v `js/hud.js`): dočasné buffy, rysy rasy/třídy, které právě působí (arkánní bariéra s aktuální hodnotou, krvavý vztek orka, kostlivci, stín), a postihy červeně (zmrazení, zpomalení, nižší úroveň než doporučená).

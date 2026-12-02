@@ -52,6 +52,7 @@ Město (obchodník, kovář, truhla, obelisk) → rift zvolené úrovně → pln
 - `PROJEKT.md` a `docs/` – dokumentace pro další vývoj
 
 ## Verze
+- **1.21.0** – spoluhráči: klik na hráče ve světě nebo na jeho rámeček otevře nabídku Prozkoumat / Obchodovat. Prozkoumání ukáže výbavu a staty (na jakoukoli vzdálenost, obnovuje se, zavře se jen při odpojení). Obchod jako ve WoW: 6 políček na stranu, předměty klepnutím z batohu, zlato tlačítky ±100 / ±1000 (na počítači i číslem), obchod proběhne až po potvrzení obou, každá změna potvrzení zruší.
 - **1.20.10** – bossové: sloupy světla (Prokletí u Xal'Vora), teplý kruh (Absolutní nula) a další místa kolem hráče se v úzké chodbě už neobjeví ve skále nebo za zdí. Když se náhodné místo nenajde, vybere se dlaždice, na kterou se dá dojít (u sloupů světla 4–6 dlaždic cesty).
 - **1.20.9** – odpočinek v podzemí: mimo boj (4 s bez útoku) se život obnovuje o **2 % za sekundu** (dřív většina tříd v podzemí neměla žádnou obnovu, „150 %“ z nuly). Nepřátelé za zdí už nezasáhnou zblízka ani výbuchem a za zdí nezačnou útok – obejdou ji, takže tě zbytečně nedrží „v boji“.
 - **1.20.8** – výkupní cena snížena na čtvrtinu nákupní ceny (jako WoW).

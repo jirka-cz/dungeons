@@ -112,7 +112,7 @@ function buildPartyFrames() {
   if (!el) return;
   const others = Net.role ? Net.members.filter(m => m.id !== Net.myId) : [];
   el.hidden = !others.length;
-  el.innerHTML = others.map(m => `<div class="pf" data-id="${m.id}"><div class="pf-top"><span class="pf-dot" style="background:${CLASSES[m.cls] ? CLASSES[m.cls].colors[0] : '#888'}"></span><b>${m.name}</b> <span class="pf-lvl">${m.level}</span><span class="pf-where"></span></div><div class="pf-bar"><div class="pf-fill"></div></div></div>`).join('');
+  el.innerHTML = others.map(m => `<div class="pf" data-id="${m.id}" onclick="showPlayerMenu('${m.id}')" title="Prozkoumat / obchodovat"><div class="pf-top"><span class="pf-dot" style="background:${CLASSES[m.cls] ? CLASSES[m.cls].colors[0] : '#888'}"></span><b>${m.name}</b> <span class="pf-lvl">${m.level}</span><span class="pf-where"></span></div><div class="pf-bar"><div class="pf-fill"></div></div></div>`).join('');
 }
 function updatePartyFrames() {
   const el = $('party');

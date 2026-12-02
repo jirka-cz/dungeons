@@ -19,6 +19,7 @@ function toggleFullscreen(silent) {
 }
 
 function showModal(html, wide, kind) {
+  if (UI.modalKind && UI.modalKind !== (kind || 'menu') && typeof plModalLeaving === 'function') plModalLeaving(UI.modalKind, kind || 'menu');
   if (UI.modalKind === 'vote' && kind !== 'vote' && UI.vote) netVoteAbandon();
   UI.modalKind = kind || 'menu';
   $('modal-box').dataset.kind = UI.modalKind;
@@ -28,7 +29,7 @@ function showModal(html, wide, kind) {
   $('modal').hidden = false;
   drawIcons();
 }
-function hideModal() { if (UI.modalKind === 'xfer') xferStop(); if (UI.modalKind === 'vote' && UI.vote) netVoteAbandon(); $('modal').hidden = true; UI.modalKind = null; UI.npcWin = null; $('itip').hidden = true; if (G.char && G.scene !== 'menu') buildHud(); }
+function hideModal() { if (UI.modalKind === 'xfer') xferStop(); if (UI.modalKind && typeof plModalLeaving === 'function') plModalLeaving(UI.modalKind, null); if (UI.modalKind === 'vote' && UI.vote) netVoteAbandon(); $('modal').hidden = true; UI.modalKind = null; UI.npcWin = null; $('itip').hidden = true; if (G.char && G.scene !== 'menu') buildHud(); }
 function modalOpen() { return !$('modal').hidden; }
 function closeMenu() { if (UI.modalKind === 'talents' && talentsDirty()) { closeTalentsAsk(); return; } if (UI.modalKind === 'talents') UI.tDraft = null; hideModal(); UI.sel = null; UI.pickSkill = null; }
 
@@ -270,6 +271,9 @@ function itemBySrc(src) {
   if (w === 'inv') return G.char.inv.find(x => x.uid === +id);
   if (w === 'stash') return G.save.stash.find(x => x.uid === +id);
   if (w === 'shop') return vendorStock().find(x => x.uid === +id);
+  if (w === 'ieq') return UI.insp && UI.insp.char ? UI.insp.char.equip[id] || null : null;   // výbava prozkoumávaného hráče
+  if (w === 'tmy') return UI.trade ? UI.trade.my.items[+id] || null : null;                  // moje nabídka v obchodu
+  if (w === 'tth') return UI.trade ? UI.trade.their.items[+id] || null : null;               // nabídka druhého hráče
   return null;
 }
 
@@ -369,9 +373,11 @@ function charStatsHtml(st) {
     <div class="srows">${detail}</div>`;
 }
 
-function dollHtml(sel) {
-  const ch = G.char, st = heroStats();
-  const slot = s => iconCell(ch.equip[s], EQUIP_SLOTS[s].icon, `eq:${s}`, sel === `eq:${s}`, EQUIP_SLOTS[s].name, `data-drop="eq:${s}"`);
+// ch/prefix: jiná postava (prozkoumání spoluhráče, prefix 'ieq') – bez přetahování
+function dollHtml(sel, ch, prefix) {
+  const own = !ch; ch = ch || G.char; prefix = prefix || 'eq';
+  const st = own ? heroStats() : inspectStats(ch);
+  const slot = s => iconCell(ch.equip[s], EQUIP_SLOTS[s].icon, `${prefix}:${s}`, sel === `${prefix}:${s}`, EQUIP_SLOTS[s].name, own ? `data-drop="eq:${s}"` : '');
   const twoH = ch.equip.main && itemHand(ch.equip.main) === 2 && !ch.equip.off && !(st.titanGrip && TITAN_GRIP_TYPES.includes(ch.equip.main.type));
   const offCell = twoH ? `<div class="cell ghost-2h" data-drop="eq:off" data-tip="Obouruční zbraň zabírá obě ruce.">${giIcon(ch.equip.main.type, 'ii mono')}<span class="cell-label">Levá ruka</span></div>` : slot('off');
   return `<div class="doll">
@@ -1104,6 +1110,7 @@ function initDrag() {
   });
   document.addEventListener('pointermove', e => {
     if (!down) return;
+    if (UI.modalKind === 'trade' || UI.modalKind === 'inspect') return;   // v obchodu a prozkoumání se jen klepe
     if (!drag && Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6) {
       itip.hidden = true; $('tip').hidden = true;
       const ghost = document.createElement('div'); ghost.className = 'drag-ghost';
@@ -1133,6 +1140,7 @@ function initDrag() {
       return;
     }
     if (d.skill) return;
+    if (d.src && plCellTap(d.src)) return;   // obchod / prozkoumání spoluhráče
     const now = performance.now();
     if (lastTap.key === d.src && now - lastTap.t < 380) { lastTap = { key: '', t: 0 }; itip.hidden = true; quickMove(d.src); UI.sel = null; }
     else { lastTap = { key: d.src, t: now }; UI.sel = d.src; }

@@ -134,6 +134,7 @@ function netDestroy() {
   Object.assign(Net, { role: null, peer: null, conn: null, mem: {}, members: [], prop: null, clientRift: false, joining: false, creating: false, code: null, cache: {} });
   netRemoveGhosts();
   if (G.scene === 'rift' && G.heroes.length > 1) G.heroes = G.heroes.filter(h => !h.netId);
+  if (typeof plCheckPresence === 'function') plCheckPresence();   // obchod / prozkoumání s odpojeným hráčem skončí
 }
 
 // Záznam událostí spojení (vidět v okně „Hrát s přáteli“) – aby šlo zjistit, proč spojení spadlo
@@ -237,6 +238,7 @@ function netHostMsg(conn, d) {
     case 'town': if (mb) { netRemoveGuestHero(mb); mb.scene = 'town'; netRefreshMembers(); } return;
     case 'rejoin': if (mb && G.scene === 'rift' && !mb.hero) netAddGuestToRift(mb); return;
     case 'bye': netRemoveMember(id, 'odešel'); return;
+    case 'pl': plHostRoute(id, d); return;   // prozkoumání a obchod mezi hráči
   }
 }
 
@@ -453,6 +455,7 @@ function netGuestMsg(d) {
     case 's': if (Net.clientRift) netApplySnap(d); return;
     case 'r': netApplyReward(d); return;
     case 'toast': toast(d.msg); return;
+    case 'pl': plMsg(d); return;
     case 'banner': G[d.key] = d.v; return;
     case 'end': netLog('Hostitel odešel z podzemí do města'); if (Net.clientRift) { netToLocalTown(); toast('Družina se vrátila do města'); } return;
     case 'closed': { netLog('Hostitel zavřel místnost'); netStopReconnect(); const inClient = Net.clientRift; netDestroy(); if (inClient) netToLocalTown(); toast('Hostitel zavřel místnost'); netUi(); return; }
@@ -904,7 +907,8 @@ function netStageList() {
   const order = ['server', 'peer', 'host'], cur = order.indexOf(Net.joinStage);
   return `<ol class="net-stages">${order.map((k, i) => `<li class="${i < cur ? 'ok' : i === cur ? 'now' : ''}">${i < cur ? '✓ ' : ''}${NET_JOIN_STAGES[k]}</li>`).join('')}</ol>`;
 }
-function netUi() { if (UI.modalKind === 'net') showNetModal(); if (typeof buildPartyFrames === 'function') buildPartyFrames(); }
+function netUi() {
+  if (typeof plCheckPresence === 'function') plCheckPresence(); if (UI.modalKind === 'net') showNetModal(); if (typeof buildPartyFrames === 'function') buildPartyFrames(); }
 
 window.addEventListener('load', netHookFx);
 
