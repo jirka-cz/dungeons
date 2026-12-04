@@ -37,16 +37,16 @@ Mapa 40 × 28 dlaždic, obklopená lesem, s cestami a pochodněmi (`genTown()` v
 
 **Ekonomika – měřítkem je „jeden běh“** (`riftRunGold(L)` v `js/data.js`): odhad zlata za dokončené podzemí bez bonusů z výbavy = zlato z nepřátel potřebných na 100 % postupu + strážce + prodej kořisti. Bere se nejvyšší odemčené podzemí postavy. Ceny se zaokrouhlují na 3 platné číslice (`niceGold`).
 
-| Podzemí | 1 běh | 1. obnovení | 1. vylepšení | zelená / fialová / oranžová / diamant u obchodníka |
-|---|---|---|---|---|
-| 1 | ≈ 310 | 31 | 310 | 180 / – / – / – |
-| 10 | ≈ 1 100 | 113 | 1 130 | 510 / 2 000 / 6 800 / – |
-| 20 | ≈ 4 500 | 453 | 4 530 | 1 600 / 6 500 / 22 000 / 33 000 |
-| 30 | ≈ 17 000 | 1 740 | 17 400 | 5 200 / 21 000 / 70 000 / 105 000 |
-| 50 | ≈ 240 000 | 23 800 | 238 000 | 54 000 / 216 000 / 720 000 / 1,1 mil. |
+| Podzemí | 1 běh | 1. obnovení | zelená / fialová / oranžová / diamant u obchodníka |
+|---|---|---|---|
+| 1 | ≈ 310 | 31 | 180 / – / – / – |
+| 10 | ≈ 1 100 | 113 | 510 / 2 000 / 6 800 / – |
+| 20 | ≈ 4 500 | 453 | 1 600 / 6 500 / 22 000 / 33 000 |
+| 30 | ≈ 17 000 | 1 740 | 5 200 / 21 000 / 70 000 / 105 000 |
+| 50 | ≈ 240 000 | 23 800 | 54 000 / 216 000 / 720 000 / 1,1 mil. |
 
 - **Obnovení zboží za zlato** (`vendorReroll`): 10 % běhu, každé další o 5 % běhu dražší (10, 15, 20, 25 % …). Po dokončeném podzemí začíná znovu od 10 %.
-- **Vylepšení obchodníka** (`vendorUpgrade`): úroveň n stojí n běhů (1, 2, 3 …), nejvýš úroveň 20 (celkem 210 běhů). Po vylepšení se hned ukáže nové zboží.
+- **Vylepšení obchodníka** (`vendorUpgrade`, od 1.21.2): cena závisí **jen na úrovni obchodníka**, ne na hloubce podzemí. 1. vylepšení stojí 310 zlata (běh podzemí 1), každé další 2× víc (`VENDOR.upBase`, `upMul`): 310, 620, 1 240, 2 480, 4 960, 9 920, 19 800, 39 700, 79 400, 159 000 (10.) … 163 mil. (20.), nejvýš úroveň 20. Dřív stála úroveň n n běhů nejvyššího podzemí, takže cena rostla s postupem, i když se obchodník nevylepšil. Po vylepšení se hned ukáže nové zboží.
 - Každá úroveň přidá šanci na kus zboží: **+0,5 % epické, +0,3 % legendární, +0,1 % diamantové** (diamantové jen od úrovně 1 obchodníka a od podzemí 16, `VENDOR` v `js/data.js`). Skutečné šance (hody se překrývají, `vendorChances`) ukazuje okno obchodníka:
 
 | Úroveň obchodníka | Epické | Legendární | Diamantové |

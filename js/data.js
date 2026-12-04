@@ -1,6 +1,6 @@
 // Herní data a balanc. Změna čísla = jiná obtížnost.
 
-const GAME_VERSION = '1.21.1';
+const GAME_VERSION = '1.21.2';
 const TILE = 16;                 // velikost dlaždice v px
 const VIEW_W = 460, VIEW_H = 260; // logické rozlišení světa (zvětšuje se pixelově)
 
@@ -241,7 +241,8 @@ const VENDOR = {
   size: 10,
   purple: 0.35, orange: 0.08,                         // základní šance na kus zboží (fialová od podzemí 4, oranžová od 10)
   rerollBase: 0.10, rerollStep: 0.05,                 // obnovení zboží: 10 %, 15 %, 20 % … běhu; po dokončeném podzemí znovu od 10 %
-  upMax: 20,                                          // nejvyšší úroveň obchodníka; úroveň n stojí n běhů (celkem 210 běhů)
+  upMax: 20,                                          // nejvyšší úroveň obchodníka
+  upBase: 310, upMul: 2,                              // vylepšení (od 1.21.2) závisí jen na úrovni obchodníka: 1. stojí 310 (běh podzemí 1), každé další 2× víc
   up: { purple: 0.005, orange: 0.003, diamond: 0.001 } // za každou úroveň: +0,5 % epické, +0,3 % legendární, +0,1 % diamantové (od podzemí 16)
 };
 

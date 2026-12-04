@@ -161,7 +161,7 @@ function vendorStock() {
 // Cena jednoho běhu pro tuto postavu (nejvyšší odemčené podzemí)
 function vendorRunGold() { return riftRunGold(G.char.maxRift); }
 function vendorRerollCost() { return niceGold(vendorRunGold() * (VENDOR.rerollBase + VENDOR.rerollStep * vendorState().rolls)); }
-function vendorUpgradeCost() { return niceGold(vendorRunGold() * (vendorState().lvl + 1)); }
+function vendorUpgradeCost() { return niceGold(VENDOR.upBase * Math.pow(VENDOR.upMul, vendorState().lvl)); }   // nezávisí na hloubce podzemí
 
 function vendorReroll() {
   const V = vendorState(), c = vendorRerollCost();

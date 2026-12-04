@@ -52,6 +52,7 @@ Město (obchodník, kovář, truhla, obelisk) → rift zvolené úrovně → pln
 - `PROJEKT.md` a `docs/` – dokumentace pro další vývoj
 
 ## Verze
+- **1.21.2** – vylepšení obchodníka stojí pevnou cenu podle úrovně obchodníka, ne podle hloubky podzemí: 1. vylepšení 310 zlata, každé další 2× dražší (2. 620, 5. 4 960, 10. 159 000, 20. 163 mil.). Obnovení zboží dál roste s hloubkou (zboží je z hlubšího podzemí).
 - **1.21.1** – mana, soustředění a duch rostou s úrovní: maximum i obnova +0,5 % za úroveň, nejvýš +30 % (od úrovně 61). Zuřivost válečníka beze změny.
 - **1.21.0** – spoluhráči: klik na hráče ve světě nebo na jeho rámeček otevře nabídku Prozkoumat / Obchodovat. Prozkoumání ukáže výbavu a staty (na jakoukoli vzdálenost, obnovuje se, zavře se jen při odpojení). Obchod jako ve WoW: 6 políček na stranu, předměty klepnutím z batohu, zlato tlačítky ±100 / ±1000 (na počítači i číslem), obchod proběhne až po potvrzení obou, každá změna potvrzení zruší.
 - **1.20.10** – bossové: sloupy světla (Prokletí u Xal'Vora), teplý kruh (Absolutní nula) a další místa kolem hráče se v úzké chodbě už neobjeví ve skále nebo za zdí. Když se náhodné místo nenajde, vybere se dlaždice, na kterou se dá dojít (u sloupů světla 4–6 dlaždic cesty).
